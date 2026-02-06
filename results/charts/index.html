@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SACTI Charts - 2026-02-06</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 32px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        .date {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .chart-card {
+            background: #1e293b;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .chart-card:hover {
+            transform: translateY(-4px);
+            border-color: #3b82f6;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ticker {
+            font-size: 20px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .instrument-name {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .badge-long {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .badge-short {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .badge-no-trade {
+            background: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .card-body {
+            padding: 20px 24px;
+        }
+
+        .summary {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .stats {
+            display: flex;
+            gap: 24px;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #f8fafc;
+        }
+
+        .card-footer {
+            padding: 16px 24px;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .view-chart {
+            color: #3b82f6;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .timeframe {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .legend {
+            margin-top: 48px;
+            padding: 24px;
+            background: #1e293b;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .legend h3 {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .legend-line {
+            width: 32px;
+            height: 3px;
+            border-radius: 2px;
+        }
+
+        .legend-zone {
+            width: 32px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid;
+        }
+
+        footer {
+            margin-top: 48px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        footer a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SACTI Trading AI Charts</h1>
+            <p class="subtitle">Graficos Interactivos con Zonas de Trading</p>
+            <p class="date">6 de Febrero, 2026 - Timeframe: 1H</p>
+        </header>
+
+        <div class="charts-grid">
+            <!-- NQ Futures -->
+            <a href="2026-02-06_001_NQF_1H_chart.html" class="chart-card">
+                <div class="card-header">
+                    <div>
+                        <div class="ticker">NQ=F</div>
+                        <div class="instrument-name">Nasdaq 100 Futures</div>
+                    </div>
+                    <span class="badge badge-no-trade">NO TRADE</span>
+                </div>
+                <div class="card-body">
+                    <p class="summary">Tendencia bajista fuerte en corto plazo. Esperar estabilizacion o confirmacion de rebote antes de tomar posicion.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">Confianza</span>
+                            <span class="stat-value">78%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Bias</span>
+                            <span class="stat-value">Bajista</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="view-chart">Ver Grafico →</span>
+                    <span class="timeframe">1H</span>
+                </div>
+            </a>
+
+            <!-- Gold -->
+            <a href="2026-02-06_002_GCF_1H_chart.html" class="chart-card">
+                <div class="card-header">
+                    <div>
+                        <div class="ticker">GC=F</div>
+                        <div class="instrument-name">Gold Futures (XAUUSD)</div>
+                    </div>
+                    <span class="badge badge-long">LONG</span>
+                </div>
+                <div class="card-body">
+                    <p class="summary">Tendencia primaria alcista con pullback saludable a EMA9. Contexto macro muy favorable. Esperar pullback a $4,850-$4,860.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">Confianza</span>
+                            <span class="stat-value">72%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Entrada</span>
+                            <span class="stat-value">$4,850-$4,860</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="view-chart">Ver Grafico →</span>
+                    <span class="timeframe">1H</span>
+                </div>
+            </a>
+
+            <!-- Bitcoin -->
+            <a href="2026-02-06_003_BTCUSD_1H_chart.html" class="chart-card">
+                <div class="card-header">
+                    <div>
+                        <div class="ticker">BTC-USD</div>
+                        <div class="instrument-name">Bitcoin</div>
+                    </div>
+                    <span class="badge badge-no-trade">NO TRADE</span>
+                </div>
+                <div class="card-body">
+                    <p class="summary">Tendencia bajista extrema con RSI en sobreventa (21.5). Esperar confirmacion de rebote o continuacion bajista.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">Confianza</span>
+                            <span class="stat-value">75%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">RSI</span>
+                            <span class="stat-value">21.5</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="view-chart">Ver Grafico →</span>
+                    <span class="timeframe">1H</span>
+                </div>
+            </a>
+
+            <!-- NVIDIA -->
+            <a href="2026-02-06_004_NVDA_1H_chart.html" class="chart-card">
+                <div class="card-header">
+                    <div>
+                        <div class="ticker">NVDA</div>
+                        <div class="instrument-name">NVIDIA Corporation</div>
+                    </div>
+                    <span class="badge badge-no-trade">NO TRADE</span>
+                </div>
+                <div class="card-body">
+                    <p class="summary">Correccion significativa en tendencia alcista de largo plazo. RSI acercandose a sobreventa (34.3).</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">Confianza</span>
+                            <span class="stat-value">70%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">RSI</span>
+                            <span class="stat-value">34.3</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="view-chart">Ver Grafico →</span>
+                    <span class="timeframe">1H</span>
+                </div>
+            </a>
+
+            <!-- Tesla -->
+            <a href="2026-02-06_005_TSLA_1H_chart.html" class="chart-card">
+                <div class="card-header">
+                    <div>
+                        <div class="ticker">TSLA</div>
+                        <div class="instrument-name">Tesla Inc.</div>
+                    </div>
+                    <span class="badge badge-no-trade">NO TRADE</span>
+                </div>
+                <div class="card-body">
+                    <p class="summary">Correccion significativa con RSI en 34. Alta volatilidad por naturaleza del activo.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">Confianza</span>
+                            <span class="stat-value">72%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">ATR</span>
+                            <span class="stat-value">$28.24</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="view-chart">Ver Grafico →</span>
+                    <span class="timeframe">1H</span>
+                </div>
+            </a>
+
+            <!-- Microsoft -->
+            <a href="2026-02-06_006_MSFT_1H_chart.html" class="chart-card">
+                <div class="card-header">
+                    <div>
+                        <div class="ticker">MSFT</div>
+                        <div class="instrument-name">Microsoft Corporation</div>
+                    </div>
+                    <span class="badge badge-no-trade">NO TRADE</span>
+                </div>
+                <div class="card-body">
+                    <p class="summary">Correccion severa con RSI en sobreventa (24.6). Fundamentales solidos. Esperar senal de reversa.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">Confianza</span>
+                            <span class="stat-value">68%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">RSI</span>
+                            <span class="stat-value">24.6</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="view-chart">Ver Grafico →</span>
+                    <span class="timeframe">1H</span>
+                </div>
+            </a>
+
+            <!-- Oracle -->
+            <a href="2026-02-06_007_ORCL_1H_chart.html" class="chart-card">
+                <div class="card-header">
+                    <div>
+                        <div class="ticker">ORCL</div>
+                        <div class="instrument-name">Oracle Corporation</div>
+                    </div>
+                    <span class="badge badge-no-trade">NO TRADE</span>
+                </div>
+                <div class="card-body">
+                    <p class="summary">Correccion masiva (-38% vs EMA200). RSI en sobreventa extrema (20.1). Extension muy grande.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">Confianza</span>
+                            <span class="stat-value">70%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">RSI</span>
+                            <span class="stat-value">20.1</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="view-chart">Ver Grafico →</span>
+                    <span class="timeframe">1H</span>
+                </div>
+            </a>
+
+            <!-- EUR/USD -->
+            <a href="2026-02-06_008_EURUSDX_1H_chart.html" class="chart-card">
+                <div class="card-header">
+                    <div>
+                        <div class="ticker">EURUSD</div>
+                        <div class="instrument-name">Euro / US Dollar</div>
+                    </div>
+                    <span class="badge badge-no-trade">NO TRADE</span>
+                </div>
+                <div class="card-body">
+                    <p class="summary">Par en consolidacion sin direccion clara. RSI neutral (51.6). Esperar rompimiento de rango.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">Confianza</span>
+                            <span class="stat-value">65%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Bias</span>
+                            <span class="stat-value">Neutral</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="view-chart">Ver Grafico →</span>
+                    <span class="timeframe">1H</span>
+                </div>
+            </a>
+
+            <!-- USD/MXN -->
+            <a href="2026-02-06_009_USDMXNX_1H_chart.html" class="chart-card">
+                <div class="card-header">
+                    <div>
+                        <div class="ticker">USDMXN</div>
+                        <div class="instrument-name">US Dollar / Mexican Peso</div>
+                    </div>
+                    <span class="badge badge-no-trade">NO TRADE</span>
+                </div>
+                <div class="card-body">
+                    <p class="summary">Tendencia bajista (MXN fortaleciendose) pero perdiendo momentum. Esperar pullback para SHORT.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">Confianza</span>
+                            <span class="stat-value">60%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">ADX</span>
+                            <span class="stat-value">61.3</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="view-chart">Ver Grafico →</span>
+                    <span class="timeframe">1H</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="legend">
+            <h3>Leyenda de los Graficos</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-line" style="background: #fbbf24;"></div>
+                    <span>EMA 9</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line" style="background: #06b6d4;"></div>
+                    <span>EMA 21</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line" style="background: #f97316;"></div>
+                    <span>EMA 50</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line" style="background: #a855f7;"></div>
+                    <span>EMA 200</span>
+                </div>
+                <div class="legend-item" style="margin-left: 16px; padding-left: 16px; border-left: 1px solid #334155;">
+                    <div class="legend-line" style="background: #22c55e;"></div>
+                    <span>Resistencias</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line" style="background: #ef4444;"></div>
+                    <span>Soportes</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-zone" style="background: rgba(34, 197, 94, 0.2); border-color: #22c55e;"></div>
+                    <span>Zona LONG</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-zone" style="background: rgba(239, 68, 68, 0.2); border-color: #ef4444;"></div>
+                    <span>Zona SHORT</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line" style="background: #dc2626;"></div>
+                    <span>Stop Loss</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line" style="background: #0ea5e9;"></div>
+                    <span>Take Profit</span>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>SACTI Trading AI - Sistema Multi-Agente de Analisis</p>
+            <p style="margin-top: 8px;">
+                <a href="../reports/2026-02-06/index.html">Ver Reportes Detallados</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

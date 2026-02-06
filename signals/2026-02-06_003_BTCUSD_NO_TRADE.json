@@ -1,0 +1,335 @@
+{
+  "signal_id": "2026-02-06_003",
+  "timestamp": "2026-02-06T01:29:58.469212",
+  "instrument": "BTC-USD",
+  "instrument_name": "Bitcoin (BTC/USD)",
+  "session": "24/7",
+  "decision": {
+    "action": "NO_TRADE",
+    "direction": null,
+    "confidence": 0.75,
+    "summary": "Tendencia bajista extrema con RSI en sobreventa (21.5). Esperar confirmacion de rebote antes de entrar largo, o continuacion bajista para short. El mejor trade es esperar."
+  },
+  "market_data": {
+    "price": 64974.93,
+    "price_change_pct": -12.08,
+    "volume_ratio": 1.18
+  },
+  "macro_analyst": {
+    "environment": "RISK-OFF",
+    "environment_description": "Ambiente de aversion al riesgo. VIX alto y equity cayendo presiona activos de riesgo como Bitcoin.",
+    "correlations": {
+      "VIX": {
+        "value": 21.77,
+        "change_pct": 16.79,
+        "impact_on_btc": "NEGATIVO",
+        "interpretation": "Incertidumbre alta = huida de activos de riesgo = bajista para BTC"
+      },
+      "SP500": {
+        "value": 6798.4,
+        "change_pct": -1.23,
+        "impact_on_btc": "NEGATIVO",
+        "interpretation": "Correlacion con equity, ambos cayendo"
+      },
+      "DXY": {
+        "value": 97.85,
+        "change_pct": 0.03,
+        "impact_on_btc": "NEUTRAL",
+        "interpretation": "Dolar estable, sin presion adicional"
+      }
+    },
+    "macro_bias": "BAJISTA",
+    "macro_reasoning": "El contexto macro es desfavorable para Bitcoin. VIX subiendo indica aversion al riesgo, tipicamente negativo para crypto. SP500 cayendo arrastra a BTC por correlacion. Sin embargo, el sell-off podria estar cerca de agotarse dado el RSI en sobreventa extrema."
+  },
+  "technical_analyst": {
+    "overall_bias": "FUERTEMENTE BAJISTA",
+    "structure": "Tendencia bajista severa. Precio -12% debajo de EMA9, -18% debajo de EMA21, -24% debajo de EMA50, -30% debajo de EMA200.",
+    "structure_description": "Estructura de lower lows y lower highs. Precio muy extendido debajo de todas las EMAs, sugiere potencial rebote tecnico.",
+    "timeframes": {
+      "1D": {
+        "description": "Contexto diario",
+        "bias": "FUERTEMENTE BAJISTA",
+        "price": 64974.93,
+        "change_pct": -12.08,
+        "rsi": {
+          "value": 21.5,
+          "zone": "sobreventa extrema",
+          "interpretation": "RSI en territorio extremo - potencial rebote tecnico inminente"
+        },
+        "macd": {
+          "histogram": -11000,
+          "trend": "decreciente",
+          "interpretation": "Momentum extremadamente negativo"
+        },
+        "adx": {
+          "value": 43.7,
+          "interpretation": "Tendencia bajista MUY FUERTE"
+        },
+        "atr": {
+          "value": 5250,
+          "suggested_sl": 7875
+        },
+        "volume": {
+          "level": "normal",
+          "ratio": 1.18
+        }
+      },
+      "1H": {
+        "description": "Tendencia intradia",
+        "bias": "FUERTEMENTE BAJISTA",
+        "price": 64974.93,
+        "rsi": {
+          "value": 18.9,
+          "zone": "sobreventa extrema"
+        },
+        "macd": {
+          "histogram": -521,
+          "trend": "decreciente"
+        },
+        "adx": {
+          "value": 57.3,
+          "interpretation": "Tendencia muy fuerte en 1H"
+        }
+      }
+    },
+    "key_levels": {
+      "resistances": [
+        {
+          "level": 70000,
+          "type": "psicologico",
+          "description": "Nivel redondo - primera resistencia"
+        },
+        {
+          "level": 73800,
+          "type": "dinamico",
+          "description": "EMA9 diaria"
+        },
+        {
+          "level": 79200,
+          "type": "dinamico",
+          "description": "EMA21 diaria"
+        },
+        {
+          "level": 85600,
+          "type": "dinamico",
+          "description": "EMA50 diaria"
+        }
+      ],
+      "supports": [
+        {
+          "level": 64000,
+          "type": "psicologico",
+          "description": "Soporte psicologico"
+        },
+        {
+          "level": 60000,
+          "type": "psicologico",
+          "description": "Nivel redondo mayor"
+        },
+        {
+          "level": 55000,
+          "type": "historico",
+          "description": "Zona de demanda historica"
+        }
+      ]
+    },
+    "divergences": {
+      "detected": false,
+      "type": null,
+      "description": "No hay divergencias claras aun. Monitorear RSI para divergencia alcista en minimos."
+    },
+    "technical_summary": "Tendencia bajista extrema con RSI en sobreventa (21.5). Precio muy por debajo de todas las EMAs. Aunque la tendencia es claramente bajista, la extension extrema sugiere que un rebote tecnico podria ocurrir. No perseguir shorts aqui, esperar rebote para short o confirmacion de piso para long."
+  },
+  "risk_manager": {
+    "current_risk_assessment": "MUY ALTO",
+    "risk_factors": [
+      "Volatilidad extrema - ATR diario de $5,250",
+      "RSI en sobreventa extrema puede generar rebotes violentos",
+      "Contexto macro desfavorable",
+      "Precio muy extendido de las EMAs",
+      "Riesgo de capitulacion final o rebote agresivo"
+    ],
+    "position_sizing": {
+      "max_risk_per_trade_pct": 0.5,
+      "max_daily_loss_pct": 3.0,
+      "max_trades_per_day": 2,
+      "recommended_position_size": "REDUCIDO - 0.5% por alta volatilidad"
+    },
+    "atr_analysis": {
+      "atr_1d": 5250,
+      "volatility_assessment": "MUY ALTA - movimientos de $5,000+ son normales"
+    },
+    "suggested_parameters": {
+      "stop_loss_method": "Estructura o ATR-based",
+      "stop_loss_multiplier": 1.5,
+      "take_profit_min_rr": 2.0,
+      "trailing_stop_activation": "1.5R de profit"
+    }
+  },
+  "trade_reasoning": {
+    "why_no_trade": {
+      "summary": "El mejor trade ahora es no operar hasta tener confirmacion",
+      "reasons": [
+        "RSI en sobreventa extrema (21.5) - shortear aqui es muy riesgoso",
+        "Sin confirmacion de piso para entrar largo",
+        "Volatilidad muy alta dificulta gestion de riesgo",
+        "Contexto macro desfavorable pero precio ya refleja mucho negativo",
+        "Esperar: (1) divergencia RSI + vela de reversa para LONG, o (2) rebote a EMA9 y rechazo para SHORT"
+      ]
+    },
+    "why_not_long": {
+      "summary": "Tendencia fuertemente bajista sin senales de reversa",
+      "reasons": [
+        "No hay divergencia RSI confirmada",
+        "Sin patron de velas de reversa",
+        "Contexto macro negativo para riesgo",
+        "Podria caer mas antes de rebotar"
+      ]
+    },
+    "why_not_short": {
+      "summary": "RSI en sobreventa extrema hace shorts muy riesgosos",
+      "reasons": [
+        "RSI 21.5 = territorio de rebote tecnico",
+        "Precio muy extendido de EMAs",
+        "Risk/reward desfavorable para shorts",
+        "Short squeeze potencial"
+      ]
+    }
+  },
+  "scenarios": {
+    "scenario_a": {
+      "name": "Rebote tecnico - LONG en confirmacion",
+      "probability": "40%",
+      "trigger_conditions": [
+        "Divergencia alcista en RSI (RSI sube mientras precio hace nuevo minimo)",
+        "Vela de reversa (martillo, envolvente alcista) en soporte",
+        "RSI cruza arriba de 30 desde sobreventa",
+        "Volumen alto en el rebote"
+      ],
+      "entry": {
+        "type": "confirmacion",
+        "zone_min": 63000,
+        "zone_max": 66000
+      },
+      "stop_loss": {
+        "price": 60000,
+        "distance_pts": 5000,
+        "reason": "Debajo de soporte psicologico"
+      },
+      "take_profits": [
+        {
+          "level": 1,
+          "price": 70000,
+          "rr": "1:1.4",
+          "reason": "Nivel psicologico"
+        },
+        {
+          "level": 2,
+          "price": 73800,
+          "rr": "1:2.4",
+          "reason": "EMA9 diaria"
+        }
+      ]
+    },
+    "scenario_b": {
+      "name": "Continuacion bajista - SHORT en rebote",
+      "probability": "35%",
+      "trigger_conditions": [
+        "Rebote a $70,000-$72,000",
+        "RSI sube a 40-50 y se gira a la baja",
+        "Vela de rechazo bajista en resistencia",
+        "MACD continua negativo"
+      ],
+      "entry": {
+        "type": "confirmacion",
+        "zone_min": 70000,
+        "zone_max": 72000
+      },
+      "stop_loss": {
+        "price": 75000,
+        "distance_pts": 4000,
+        "reason": "Arriba de zona de resistencia"
+      },
+      "take_profits": [
+        {
+          "level": 1,
+          "price": 64000,
+          "rr": "1:1.5",
+          "reason": "Re-test de minimos"
+        },
+        {
+          "level": 2,
+          "price": 60000,
+          "rr": "1:2.5",
+          "reason": "Extension bajista"
+        }
+      ]
+    },
+    "scenario_c": {
+      "name": "Capitulacion - ESPERAR",
+      "probability": "25%",
+      "trigger_conditions": [
+        "Precio rompe $60,000 con volumen extremo",
+        "Panic selling evidente"
+      ],
+      "entry": {
+        "type": "esperar",
+        "zone_min": 50000,
+        "zone_max": 55000
+      },
+      "stop_loss": {
+        "price": 48000,
+        "reason": "Debajo de zona de acumulacion historica"
+      },
+      "take_profits": [
+        {
+          "level": 1,
+          "price": 60000,
+          "rr": "1:2",
+          "reason": "Recuperacion"
+        }
+      ]
+    }
+  },
+  "alerts": [
+    {
+      "condition": "RSI > 30 (saliendo de sobreventa)",
+      "current_value": 21.5,
+      "target_value": 30,
+      "priority": "ALTA"
+    },
+    {
+      "condition": "Precio > $70,000",
+      "current_value": 64974.93,
+      "target_value": 70000,
+      "priority": "ALTA"
+    },
+    {
+      "condition": "Precio < $60,000",
+      "current_value": 64974.93,
+      "target_value": 60000,
+      "priority": "ALTA"
+    },
+    {
+      "condition": "Divergencia RSI alcista",
+      "current_value": "No detectada",
+      "target_value": "Detectada",
+      "priority": "ALTA"
+    }
+  ],
+  "metadata": {
+    "analyst": "Claude Code (SACTI Trading AI)",
+    "model": "claude-opus-4-5-20251101",
+    "analysis_type": "multi-agent",
+    "agents_used": [
+      "technical_analyst",
+      "macro_analyst",
+      "risk_manager",
+      "trader"
+    ],
+    "valid_until": "2026-02-06T18:00:00-06:00",
+    "next_review": "2026-02-06T08:00:00-06:00",
+    "status": "active",
+    "version": "2.0"
+  }
+}

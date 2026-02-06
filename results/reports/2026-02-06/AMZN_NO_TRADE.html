@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026-02-06_030 | AMZN | NO_TRADE</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* Header */
+        .header {
+            background: #12122a;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-left: 5px solid #ffc107;
+        }
+        .header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .signal-id { font-size: 0.9em; color: #888; }
+        .instrument { font-size: 2.5em; font-weight: bold; color: #00d4ff; }
+        .timestamp { color: #888; margin-top: 5px; }
+
+        /* Decision Box */
+        .decision-box {
+            background: rgba(255,193,7,0.1);
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .action { font-size: 3em; font-weight: bold; color: #ffc107; }
+        .confidence { font-size: 1.5em; color: #888; margin: 10px 0; }
+        .summary { font-size: 1.1em; color: #ccc; max-width: 800px; margin: 0 auto; }
+
+        /* Sections */
+        .section {
+            background: #12122a;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .section-title {
+            font-size: 1.4em;
+            color: #00d4ff;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        /* Grid layouts */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+
+        /* Cards */
+        .card {
+            background: #1a1a3a;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        .card-title { color: #4ecdc4; font-size: 1.1em; margin-bottom: 15px; }
+
+        /* Metric boxes */
+        .metric {
+            background: #1a1a3a;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        .metric-value { font-size: 1.8em; font-weight: bold; color: #00d4ff; }
+        .metric-label { font-size: 0.85em; color: #888; margin-top: 5px; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #333; }
+        th { background: #1a1a3a; color: #00d4ff; font-weight: 600; }
+        tr:hover { background: rgba(0,212,255,0.05); }
+
+        /* Colors */
+        .bullish, .positive { color: #28a745; }
+        .bearish, .negative { color: #dc3545; }
+        .neutral { color: #ffc107; }
+
+        /* Lists */
+        ul { list-style: none; padding: 0; }
+        li { padding: 8px 0; padding-left: 20px; position: relative; }
+        li:before { content: "•"; position: absolute; left: 0; color: #00d4ff; }
+        .reason-list li:before { content: "✗"; color: #dc3545; }
+        .change-list li:before { content: "✓"; color: #28a745; }
+
+        /* Scenarios */
+        .scenario {
+            background: #1a1a3a;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4ecdc4;
+        }
+        .scenario-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .scenario-name { font-size: 1.2em; color: #4ecdc4; font-weight: bold; }
+        .scenario-prob {
+            background: #4ecdc4;
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .alert.ALTA { background: rgba(220,53,69,0.15); border-left: 4px solid #dc3545; }
+        .alert.MEDIA { background: rgba(255,193,7,0.15); border-left: 4px solid #ffc107; }
+        .alert-condition { font-weight: bold; color: #fff; }
+        .alert-values { color: #888; font-size: 0.9em; margin: 5px 0; }
+        .alert-interp { color: #ccc; }
+
+        /* Levels */
+        .level {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+        }
+        .level:last-child { border-bottom: none; }
+        .level-price { font-weight: bold; color: #00d4ff; }
+        .level-desc { color: #888; font-size: 0.9em; }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            border-top: 1px solid #333;
+            margin-top: 20px;
+        }
+        .footer p { margin: 5px 0; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+        .btn-secondary {
+            background: #1e293b;
+            color: #94a3b8;
+            border: 1px solid #334155;
+        }
+        .btn-secondary:hover {
+            background: #334155;
+            color: #e2e8f0;
+        }
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Trade params */
+        .trade-params {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .param {
+            background: #0a0a1a;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .param-label { font-size: 0.8em; color: #888; }
+        .param-value { font-size: 1.1em; color: #00d4ff; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="header">
+            <div class="header-top">
+                <div>
+                    <div class="signal-id">Signal ID: 2026-02-06_030</div>
+                    <div class="instrument">AMZN</div>
+                    <div class="timestamp">2026-02-06T07:11:41.222026 | Sesion: regular</div>
+                </div>
+                <div class="header-actions">
+                    <a href="../../charts/2026-02-06_030_AMZN_1H_chart.html" class="btn btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                        Ver Grafico
+                    </a>
+                    <a href="index.html" class="btn btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        Volver al Indice
+                    </a>
+                </div>
+            </div>
+
+            <div class="decision-box">
+                <div class="action">NO_TRADE</div>
+                <div class="confidence">Confianza: 76%</div>
+                <div class="summary">Sesgo bajista pero sin confirmacion suficiente. RSI diario debil (35.5); Bias diario bajista</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">MACRO ANALYST</div>
+
+            <div class="grid-4">
+                <div class="metric">
+                    <div class="metric-value neutral">CAUTELOSO</div>
+                    <div class="metric-label">Ambiente</div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-value">20.23</div>
+                    <div class="metric-label">VIX <span class="negative">(-7.1%)</span></div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-value">6,798.40</div>
+                    <div class="metric-label">SP500 <span class="negative">(-1.2%)</span></div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-value">4.20</div>
+                    <div class="metric-label">US10Y <span class="negative">(-0.2%)</span></div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-value">97.68</div>
+                    <div class="metric-label">DXY <span class="negative">(-0.1%)</span></div>
+                </div>
+
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <div class="card-title">Razonamiento Macro</div>
+
+                <p>Ambiente CAUTELOSO. VIX en 20.23. Volatilidad elevada, precaucion.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">TECHNICAL ANALYST</div>
+
+            <div class="grid-2">
+                <div class="metric">
+                    <div class="metric-value bearish">FUERTEMENTE BAJISTA</div>
+                    <div class="metric-label">Bias General</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Estructura</div>
+                    <p>Precio en $222.69. RSI 35.5. ADX 12.6.</p>
+                </div>
+            </div>
+
+            <h4 style="color: #4ecdc4; margin: 20px 0 15px;">Analisis por Timeframe</h4>
+            <table>
+                <tr>
+                    <th>TF</th>
+                    <th>Bias</th>
+                    <th>RSI</th>
+                    <th>MACD</th>
+                    <th>ADX</th>
+                    <th>Interpretacion</th>
+                </tr>
+
+                <tr>
+                    <td><strong>1D</strong></td>
+                    <td class="bearish">fuertemente bajista</td>
+                    <td>N/A</td>
+                    <td>N/A</td>
+                    <td>N/A</td>
+                    <td style="font-size: 0.85em; color: #888;"></td>
+                </tr>
+
+                <tr>
+                    <td><strong>1H</strong></td>
+                    <td class="bearish">fuertemente bajista</td>
+                    <td>N/A</td>
+                    <td>N/A</td>
+                    <td>N/A</td>
+                    <td style="font-size: 0.85em; color: #888;"></td>
+                </tr>
+
+                <tr>
+                    <td><strong>15m</strong></td>
+                    <td class="bearish">fuertemente bajista</td>
+                    <td>N/A</td>
+                    <td>N/A</td>
+                    <td>N/A</td>
+                    <td style="font-size: 0.85em; color: #888;"></td>
+                </tr>
+
+                <tr>
+                    <td><strong>5m</strong></td>
+                    <td class="bearish">fuertemente bajista</td>
+                    <td>N/A</td>
+                    <td>N/A</td>
+                    <td>N/A</td>
+                    <td style="font-size: 0.85em; color: #888;"></td>
+                </tr>
+
+            </table>
+
+            <div class="grid-2" style="margin-top: 20px;">
+                <div class="card">
+                    <div class="card-title" style="color: #dc3545;">Resistencias</div>
+
+                    <div class="level">
+                        <span class="level-price">$235</span>
+                        <span class="level-desc">EMA_9 diaria</span>
+                    </div>
+
+                    <div class="level">
+                        <span class="level-price">$236</span>
+                        <span class="level-desc">EMA_50 diaria</span>
+                    </div>
+
+                    <div class="level">
+                        <span class="level-price">$237</span>
+                        <span class="level-desc">EMA_21 diaria</span>
+                    </div>
+
+                    <div class="level">
+                        <span class="level-price">$239</span>
+                        <span class="level-desc">EMA_200 diaria</span>
+                    </div>
+
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: #28a745;">Soportes</div>
+
+                    <div class="level">
+                        <span class="level-price">$200</span>
+                        <span class="level-desc">Nivel redondo</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <div class="card-title">Resumen Tecnico</div>
+                <p>Sesgo bajista pero sin confirmacion suficiente. RSI diario debil (35.5); Bias diario bajista</p>
+            </div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">RISK MANAGER</div>
+
+            <div class="grid-2">
+                <div class="metric">
+                    <div class="metric-value neutral">MODERADO</div>
+                    <div class="metric-label">Nivel de Riesgo</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Factores de Riesgo</div>
+                    <ul>
+                        <li>VIX en 20.23</li>
+                        <li>ATR diario: 6.84</li>
+                        <li>Volumen alto</li>
+
+                    </ul>
+                </div>
+            </div>
+
+            <div class="trade-params" style="margin-top: 20px;">
+
+                <div class="param">
+                    <div class="param-label">ATR 5m</div>
+                    <div class="param-value">N/A pts</div>
+                </div>
+                <div class="param">
+                    <div class="param-label">ATR 1H</div>
+                    <div class="param-value">N/A pts</div>
+                </div>
+                <div class="param">
+                    <div class="param-label">ATR 1D</div>
+                    <div class="param-value">6.84 pts</div>
+                </div>
+                <div class="param">
+                    <div class="param-label">Volatilidad</div>
+                    <div class="param-value" style="font-size: 0.9em;">ALTA</div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">RAZONAMIENTO</div>
+            <div class="grid-2">
+
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">ESCENARIOS DE TRADING</div>
+
+            <div class="scenario">
+                <div class="scenario-header">
+                    <span class="scenario-name">Esperar confirmacion alcista</span>
+                    <span class="scenario-prob">35%</span>
+                </div>
+
+                <div class="card-title">Condiciones de Entrada</div>
+                <ul>
+                    <li>RSI cruza arriba de 50</li>
+                    <li>Precio rompe resistencia inmediata</li>
+                    <li>Volumen confirma el movimiento</li>
+
+                </ul>
+
+                <div class="trade-params">
+                    <div class="param">
+                        <div class="param-label">Entry Zone</div>
+                        <div class="param-value">$0 - $0</div>
+                    </div>
+                    <div class="param">
+                        <div class="param-label">Entry Ideal</div>
+                        <div class="param-value">$0</div>
+                    </div>
+                    <div class="param">
+                        <div class="param-label">Stop Loss</div>
+                        <div class="param-value" style="color: #dc3545;">$0</div>
+                    </div>
+                    <div class="param">
+                        <div class="param-label">SL Distance</div>
+                        <div class="param-value">0 pts</div>
+                    </div>
+                </div>
+
+                <div class="card-title" style="margin-top: 15px;">Take Profits</div>
+                <table>
+                    <tr><th>TP</th><th>Precio</th><th>Distancia</th><th>R:R</th><th>Razon</th></tr>
+
+                </table>
+
+                <div style="margin-top: 15px; padding: 10px; background: #0a0a1a; border-radius: 5px;">
+                    <strong style="color: #4ecdc4;">Gestion:</strong> N/A
+                </div>
+            </div>
+
+            <div class="scenario">
+                <div class="scenario-header">
+                    <span class="scenario-name">Esperar confirmacion bajista</span>
+                    <span class="scenario-prob">35%</span>
+                </div>
+
+                <div class="card-title">Condiciones de Entrada</div>
+                <ul>
+                    <li>RSI cruza debajo de 50</li>
+                    <li>Precio rompe soporte inmediato</li>
+                    <li>Volumen confirma el movimiento</li>
+
+                </ul>
+
+                <div class="trade-params">
+                    <div class="param">
+                        <div class="param-label">Entry Zone</div>
+                        <div class="param-value">$0 - $0</div>
+                    </div>
+                    <div class="param">
+                        <div class="param-label">Entry Ideal</div>
+                        <div class="param-value">$0</div>
+                    </div>
+                    <div class="param">
+                        <div class="param-label">Stop Loss</div>
+                        <div class="param-value" style="color: #dc3545;">$0</div>
+                    </div>
+                    <div class="param">
+                        <div class="param-label">SL Distance</div>
+                        <div class="param-value">0 pts</div>
+                    </div>
+                </div>
+
+                <div class="card-title" style="margin-top: 15px;">Take Profits</div>
+                <table>
+                    <tr><th>TP</th><th>Precio</th><th>Distancia</th><th>R:R</th><th>Razon</th></tr>
+
+                </table>
+
+                <div style="margin-top: 15px; padding: 10px; background: #0a0a1a; border-radius: 5px;">
+                    <strong style="color: #4ecdc4;">Gestion:</strong> N/A
+                </div>
+            </div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">ALERTAS A MONITOREAR</div>
+
+            <div class="alert MEDIA">
+                <div class="alert-condition">Precio alcanza resistencia $235.46</div>
+                <div class="alert-values">Actual: 222.69 → Target: 235.46</div>
+                <div class="alert-interp">EMA_9 diaria</div>
+            </div>
+
+            <div class="alert MEDIA">
+                <div class="alert-condition">Precio alcanza resistencia $236.02</div>
+                <div class="alert-values">Actual: 222.69 → Target: 236.02</div>
+                <div class="alert-interp">EMA_50 diaria</div>
+            </div>
+
+            <div class="alert MEDIA">
+                <div class="alert-condition">Precio alcanza soporte $200.00</div>
+                <div class="alert-values">Actual: 222.69 → Target: 200.00</div>
+                <div class="alert-interp">Nivel redondo</div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <p><strong>SACTI Trading AI</strong> - Sistema Multi-Agente de Trading</p>
+            <p>Analista: SACTI Trading AI (Automatizado) | Modelo: rule-based-v1</p>
+            <p>Valido hasta: 2026-02-06T19:11:41.222026 | Status: active</p>
+            <p style="margin-top: 15px; font-size: 0.85em;">Este reporte es solo para fines informativos. No es consejo financiero.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,210 @@
+{
+  "signal_id": "2026-02-06_006",
+  "timestamp": "2026-02-06T01:29:58.517020",
+  "instrument": "MSFT",
+  "instrument_name": "Microsoft Corporation",
+  "session": "regular",
+  "decision": {
+    "action": "NO_TRADE",
+    "direction": null,
+    "confidence": 0.68,
+    "summary": "Correccion severa con RSI en sobreventa (24.6). Fundamentales solidos sugieren que es correccion, no cambio de tendencia. Esperar senal de reversa para LONG."
+  },
+  "market_data": {
+    "price": 393.67,
+    "price_change_pct": -5.32,
+    "volume_ratio": 2.89
+  },
+  "macro_analyst": {
+    "environment": "RISK-OFF",
+    "environment_description": "Tech liderando caida del mercado. MSFT arrastrado por rotacion.",
+    "macro_bias": "BAJISTA corto plazo, ALCISTA largo plazo",
+    "macro_reasoning": "MSFT es una de las empresas mas solidas del mundo. Correccion actual es oportunidad de largo plazo, pero timing es clave."
+  },
+  "technical_analyst": {
+    "overall_bias": "FUERTEMENTE BAJISTA",
+    "structure": "Correccion extrema. Precio -8% debajo de EMA9, -19% debajo de EMA200.",
+    "timeframes": {
+      "1D": {
+        "bias": "FUERTEMENTE BAJISTA",
+        "price": 393.67,
+        "change_pct": -5.32,
+        "rsi": {
+          "value": 24.6,
+          "zone": "sobreventa",
+          "interpretation": "RSI en sobreventa - rebote tecnico probable"
+        },
+        "macd": {
+          "histogram": -10.75,
+          "trend": "decreciente"
+        },
+        "adx": {
+          "value": 43.5,
+          "interpretation": "Tendencia bajista MUY FUERTE"
+        },
+        "atr": {
+          "value": 17.83,
+          "suggested_sl": 26.75
+        },
+        "emas": {
+          "ema_9": {
+            "value": 426.22,
+            "distance_pct": -7.64
+          },
+          "ema_21": {
+            "value": 445.82,
+            "distance_pct": -11.7
+          },
+          "ema_200": {
+            "value": 484.48,
+            "distance_pct": -18.74
+          }
+        }
+      }
+    },
+    "key_levels": {
+      "resistances": [
+        {
+          "level": 410,
+          "type": "tecnico",
+          "description": "Resistencia inmediata"
+        },
+        {
+          "level": 426,
+          "type": "dinamico",
+          "description": "EMA9"
+        },
+        {
+          "level": 446,
+          "type": "dinamico",
+          "description": "EMA21"
+        },
+        {
+          "level": 484,
+          "type": "dinamico",
+          "description": "EMA200"
+        }
+      ],
+      "supports": [
+        {
+          "level": 380,
+          "type": "tecnico",
+          "description": "Zona de demanda"
+        },
+        {
+          "level": 360,
+          "type": "historico",
+          "description": "Soporte fuerte"
+        },
+        {
+          "level": 340,
+          "type": "psicologico",
+          "description": "Soporte mayor"
+        }
+      ]
+    },
+    "divergences": {
+      "detected": false
+    },
+    "technical_summary": "Correccion extrema con RSI en sobreventa. Volumen muy alto (2.89x) indica capitulacion potencial. Precio muy extendido de EMAs. Condiciones para rebote tecnico presentes, pero necesita confirmacion."
+  },
+  "risk_manager": {
+    "current_risk_assessment": "ALTO",
+    "risk_factors": [
+      "Volumen de capitulacion (2.89x)",
+      "Sin soporte probado inmediato",
+      "Momentum bajista muy fuerte (ADX 43.5)",
+      "Potencial rebote violento desde sobreventa"
+    ],
+    "position_sizing": {
+      "max_risk_per_trade_pct": 0.75,
+      "recommended_position_size": "REDUCIDO"
+    },
+    "atr_analysis": {
+      "atr_1d": 17.83,
+      "volatility_assessment": "ALTA"
+    }
+  },
+  "trade_reasoning": {
+    "why_no_trade": {
+      "summary": "Esperar confirmacion de piso",
+      "reasons": [
+        "Aunque RSI en sobreventa, momentum aun bajista",
+        "Sin patron de reversa confirmado",
+        "Volumen de capitulacion sugiere esperar estabilizacion"
+      ]
+    },
+    "why_not_short": {
+      "reasons": [
+        "RSI en sobreventa extrema (24.6)",
+        "Fundamentales muy fuertes",
+        "Shortear aqui es riesgo alto de squeeze"
+      ]
+    }
+  },
+  "scenarios": {
+    "scenario_a": {
+      "name": "Rebote tecnico - LONG en confirmacion",
+      "probability": "50%",
+      "trigger_conditions": [
+        "RSI cruza arriba de 30",
+        "Vela de reversa alcista",
+        "Volumen de recuperacion"
+      ],
+      "entry": {
+        "zone_min": 385,
+        "zone_max": 400
+      },
+      "stop_loss": {
+        "price": 370,
+        "distance_pts": 25
+      },
+      "take_profits": [
+        {
+          "level": 1,
+          "price": 426,
+          "rr": "1:1.5"
+        },
+        {
+          "level": 2,
+          "price": 446,
+          "rr": "1:2.5"
+        }
+      ]
+    }
+  },
+  "alerts": [
+    {
+      "condition": "RSI > 30",
+      "current_value": 24.6,
+      "target_value": 30,
+      "priority": "ALTA"
+    },
+    {
+      "condition": "Precio < $380",
+      "current_value": 393.67,
+      "target_value": 380,
+      "priority": "ALTA"
+    },
+    {
+      "condition": "Vela de reversa alcista",
+      "current_value": "No detectada",
+      "target_value": "Detectada",
+      "priority": "ALTA"
+    }
+  ],
+  "metadata": {
+    "analyst": "Claude Code (SACTI Trading AI)",
+    "model": "claude-opus-4-5-20251101",
+    "analysis_type": "multi-agent",
+    "agents_used": [
+      "technical_analyst",
+      "macro_analyst",
+      "risk_manager",
+      "trader"
+    ],
+    "valid_until": "2026-02-06T18:00:00-06:00",
+    "status": "active",
+    "version": "2.0"
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "signal_id": "2026-02-06_007",
+  "timestamp": "2026-02-06T01:29:58.548280",
+  "instrument": "ORCL",
+  "instrument_name": "Oracle Corporation",
+  "session": "regular",
+  "decision": {
+    "action": "NO_TRADE",
+    "direction": null,
+    "confidence": 0.7,
+    "summary": "Correccion masiva (-38% vs EMA200). RSI en sobreventa extrema (20.1). Extension muy grande sugiere rebote, pero necesita confirmacion. NO perseguir."
+  },
+  "market_data": {
+    "price": 136.48,
+    "price_change_pct": -6.95,
+    "volume_ratio": 1.47
+  },
+  "macro_analyst": {
+    "environment": "RISK-OFF",
+    "environment_description": "Tech enterprise bajo presion. ORCL particularmente golpeado.",
+    "macro_bias": "BAJISTA",
+    "macro_reasoning": "Correccion parece desproporcionada para los fundamentales de ORCL. Posible oportunidad de largo plazo cuando se estabilice."
+  },
+  "technical_analyst": {
+    "overall_bias": "FUERTEMENTE BAJISTA",
+    "structure": "Colapso tecnico. Precio -14% vs EMA9, -21% vs EMA21, -28% vs EMA50, -38% vs EMA200.",
+    "timeframes": {
+      "1D": {
+        "bias": "FUERTEMENTE BAJISTA",
+        "price": 136.48,
+        "change_pct": -6.95,
+        "rsi": {
+          "value": 20.1,
+          "zone": "sobreventa extrema",
+          "interpretation": "RSI en minimo extremo - rebote casi inevitable"
+        },
+        "macd": {
+          "histogram": -3.73,
+          "trend": "decreciente"
+        },
+        "adx": {
+          "value": 41.7,
+          "interpretation": "Tendencia bajista MUY FUERTE"
+        },
+        "atr": {
+          "value": 8.99,
+          "suggested_sl": 13.48
+        },
+        "emas": {
+          "ema_9": {
+            "value": 158.76,
+            "distance_pct": -14.03
+          },
+          "ema_21": {
+            "value": 172.28,
+            "distance_pct": -20.78
+          },
+          "ema_50": {
+            "value": 189.08,
+            "distance_pct": -27.82
+          },
+          "ema_200": {
+            "value": 220.16,
+            "distance_pct": -38.01
+          }
+        }
+      }
+    },
+    "key_levels": {
+      "resistances": [
+        {
+          "level": 145,
+          "type": "tecnico",
+          "description": "Resistencia inmediata"
+        },
+        {
+          "level": 159,
+          "type": "dinamico",
+          "description": "EMA9"
+        },
+        {
+          "level": 172,
+          "type": "dinamico",
+          "description": "EMA21"
+        }
+      ],
+      "supports": [
+        {
+          "level": 130,
+          "type": "psicologico",
+          "description": "Nivel redondo"
+        },
+        {
+          "level": 120,
+          "type": "historico",
+          "description": "Soporte historico"
+        },
+        {
+          "level": 110,
+          "type": "tecnico",
+          "description": "Zona de demanda mayor"
+        }
+      ]
+    },
+    "divergences": {
+      "detected": false
+    },
+    "technical_summary": "Colapso extremo en ORCL. RSI 20.1 es territorio de capitulacion. Extension de -38% vs EMA200 es historicamente insostenible. Rebote probable pero timing incierto."
+  },
+  "risk_manager": {
+    "current_risk_assessment": "MUY ALTO",
+    "risk_factors": [
+      "Extension extrema del precio",
+      "Sin soporte tecnico probado",
+      "Posibles problemas fundamentales desconocidos",
+      "Alta volatilidad actual"
+    ],
+    "position_sizing": {
+      "max_risk_per_trade_pct": 0.5,
+      "recommended_position_size": "MINIMO - alta incertidumbre"
+    },
+    "atr_analysis": {
+      "atr_1d": 8.99,
+      "volatility_assessment": "ELEVADA"
+    }
+  },
+  "trade_reasoning": {
+    "why_no_trade": {
+      "summary": "Extension extrema pero sin confirmacion de piso",
+      "reasons": [
+        "Caida puede tener causas fundamentales desconocidas",
+        "Sin patron de reversa confirmado",
+        "Mejor esperar 1-2 sesiones de estabilizacion"
+      ]
+    }
+  },
+  "scenarios": {
+    "scenario_a": {
+      "name": "Rebote tecnico masivo - LONG especulativo",
+      "probability": "45%",
+      "trigger_conditions": [
+        "RSI cruza 25-30",
+        "Vela alcista con volumen",
+        "1-2 dias de consolidacion"
+      ],
+      "entry": {
+        "zone_min": 130,
+        "zone_max": 140
+      },
+      "stop_loss": {
+        "price": 120
+      },
+      "take_profits": [
+        {
+          "level": 1,
+          "price": 155,
+          "rr": "1:1.5"
+        },
+        {
+          "level": 2,
+          "price": 170,
+          "rr": "1:3"
+        }
+      ]
+    }
+  },
+  "alerts": [
+    {
+      "condition": "RSI > 25",
+      "current_value": 20.1,
+      "target_value": 25,
+      "priority": "ALTA"
+    },
+    {
+      "condition": "Precio < $130",
+      "current_value": 136.48,
+      "target_value": 130,
+      "priority": "ALTA"
+    }
+  ],
+  "metadata": {
+    "analyst": "Claude Code (SACTI Trading AI)",
+    "model": "claude-opus-4-5-20251101",
+    "analysis_type": "multi-agent",
+    "agents_used": [
+      "technical_analyst",
+      "macro_analyst",
+      "risk_manager",
+      "trader"
+    ],
+    "valid_until": "2026-02-06T18:00:00-06:00",
+    "status": "active",
+    "version": "2.0"
+  }
+}

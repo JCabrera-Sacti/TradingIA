@@ -1,0 +1,257 @@
+{
+  "signal_id": "2026-02-06_009",
+  "timestamp": "2026-02-06T01:29:58.579612",
+  "instrument": "USDMXN=X",
+  "instrument_name": "US Dollar / Mexican Peso",
+  "session": "forex 24/5",
+  "decision": {
+    "action": "NO_TRADE",
+    "direction": null,
+    "confidence": 0.6,
+    "summary": "Tendencia bajista (MXN fortaleciendose) pero perdiendo momentum. ADX muy alto (61.3) indica tendencia fuerte. Esperar pullback para SHORT (vender USD/MXN) o rompimiento de soporte."
+  },
+  "market_data": {
+    "price": 17.39,
+    "price_change_pct": 0.38,
+    "volume_ratio": 1.0
+  },
+  "macro_analyst": {
+    "environment": "FAVORABLE MXN",
+    "environment_description": "Diferencial de tasas Mexico-USA sigue favoreciendo al peso. Nearshoring continua apoyando.",
+    "correlations": {
+      "DXY": {
+        "value": 97.85,
+        "change_pct": 0.03,
+        "impact": "NEUTRAL"
+      },
+      "VIX": {
+        "value": 21.77,
+        "change_pct": 16.79,
+        "impact": "MIXTO - risk-off pero carry trade sigue"
+      }
+    },
+    "macro_bias": "BAJISTA USD/MXN (ALCISTA MXN)",
+    "macro_reasoning": "Banxico mantiene tasas altas. Carry trade favorece MXN. Nearshoring estructuralmente positivo. Sin embargo, VIX alto puede provocar sell-off de EM si continua."
+  },
+  "technical_analyst": {
+    "overall_bias": "BAJISTA",
+    "structure": "Tendencia bajista madura. Precio arriba de EMA9 pero debajo de EMA21/50/200.",
+    "timeframes": {
+      "1D": {
+        "bias": "BAJISTA",
+        "price": 17.39,
+        "change_pct": 0.38,
+        "rsi": {
+          "value": 40.9,
+          "zone": "neutral bajo"
+        },
+        "macd": {
+          "histogram": 0.01,
+          "trend": "creciente",
+          "interpretation": "Momentum bajista perdiendo fuerza"
+        },
+        "adx": {
+          "value": 61.3,
+          "interpretation": "Tendencia MUY FUERTE"
+        },
+        "atr": {
+          "value": 0.2,
+          "suggested_sl": 0.3
+        },
+        "emas": {
+          "ema_9": {
+            "value": 17.36,
+            "distance_pct": 0.19
+          },
+          "ema_21": {
+            "value": 17.5,
+            "distance_pct": -0.61
+          },
+          "ema_50": {
+            "value": 17.78,
+            "distance_pct": -2.18
+          },
+          "ema_200": {
+            "value": 18.26,
+            "distance_pct": -4.78
+          }
+        }
+      }
+    },
+    "key_levels": {
+      "resistances": [
+        {
+          "level": 17.5,
+          "type": "dinamico",
+          "description": "EMA21"
+        },
+        {
+          "level": 17.78,
+          "type": "dinamico",
+          "description": "EMA50"
+        },
+        {
+          "level": 18.0,
+          "type": "psicologico",
+          "description": "Nivel redondo"
+        }
+      ],
+      "supports": [
+        {
+          "level": 17.3,
+          "type": "tecnico",
+          "description": "Soporte reciente"
+        },
+        {
+          "level": 17.0,
+          "type": "psicologico",
+          "description": "Nivel redondo"
+        },
+        {
+          "level": 16.8,
+          "type": "historico",
+          "description": "Soporte mayor"
+        }
+      ]
+    },
+    "divergences": {
+      "detected": false
+    },
+    "technical_summary": "Tendencia bajista madura con ADX muy alto. MACD empezando a mejorar sugiere posible rebote tecnico. Esperar rechazo en EMA21 ($17.50) para short o rompimiento de $17.00 para acelerar."
+  },
+  "risk_manager": {
+    "current_risk_assessment": "MODERADO",
+    "risk_factors": [
+      "Tendencia bajista madura puede estar agotandose",
+      "VIX alto puede provocar flight to safety",
+      "Noticias de USA/Mexico pueden mover el par",
+      "Volatilidad de EM en ambiente risk-off"
+    ],
+    "position_sizing": {
+      "max_risk_per_trade_pct": 1.0,
+      "recommended_position_size": "NORMAL"
+    },
+    "atr_analysis": {
+      "atr_1d": 0.2,
+      "volatility_assessment": "NORMAL"
+    }
+  },
+  "trade_reasoning": {
+    "why_no_trade": {
+      "summary": "Tendencia bajista pero en posible agotamiento",
+      "reasons": [
+        "MACD mejorando sugiere momentum bajista decreciendo",
+        "RSI neutral (40.9) no extremo",
+        "Esperar confirmacion: rechazo en $17.50 o rompimiento de $17.00"
+      ]
+    }
+  },
+  "scenarios": {
+    "scenario_a": {
+      "name": "Continuation bajista - SHORT en pullback",
+      "probability": "40%",
+      "trigger_conditions": [
+        "Precio sube a $17.45-17.55 (zona EMA21)",
+        "RSI sube a 50-55 y gira",
+        "Vela de rechazo en resistencia"
+      ],
+      "entry": {
+        "zone_min": 17.45,
+        "zone_max": 17.55
+      },
+      "stop_loss": {
+        "price": 17.8
+      },
+      "take_profits": [
+        {
+          "level": 1,
+          "price": 17.2,
+          "rr": "1:1"
+        },
+        {
+          "level": 2,
+          "price": 17.0,
+          "rr": "1:1.8"
+        }
+      ]
+    },
+    "scenario_b": {
+      "name": "Breakout bajista - SHORT",
+      "probability": "35%",
+      "trigger_conditions": [
+        "Cierre diario < $17.00",
+        "Volumen alto"
+      ],
+      "entry": {
+        "zone_min": 16.95,
+        "zone_max": 17.0
+      },
+      "stop_loss": {
+        "price": 17.3
+      },
+      "take_profits": [
+        {
+          "level": 1,
+          "price": 16.8,
+          "rr": "1:0.5"
+        }
+      ]
+    },
+    "scenario_c": {
+      "name": "Reversa a EMA50 - LONG",
+      "probability": "25%",
+      "trigger_conditions": [
+        "VIX continua subiendo > 25",
+        "Flight to safety de EM"
+      ],
+      "entry": {
+        "zone_min": 17.4,
+        "zone_max": 17.55
+      },
+      "stop_loss": {
+        "price": 17.2
+      },
+      "take_profits": [
+        {
+          "level": 1,
+          "price": 17.8,
+          "rr": "1:1.5"
+        }
+      ]
+    }
+  },
+  "alerts": [
+    {
+      "condition": "Precio > $17.50 (EMA21)",
+      "current_value": 17.39,
+      "target_value": 17.5,
+      "priority": "ALTA"
+    },
+    {
+      "condition": "Precio < $17.00",
+      "current_value": 17.39,
+      "target_value": 17.0,
+      "priority": "ALTA"
+    },
+    {
+      "condition": "VIX > 25",
+      "current_value": 21.77,
+      "target_value": 25,
+      "priority": "MEDIA"
+    }
+  ],
+  "metadata": {
+    "analyst": "Claude Code (SACTI Trading AI)",
+    "model": "claude-opus-4-5-20251101",
+    "analysis_type": "multi-agent",
+    "agents_used": [
+      "technical_analyst",
+      "macro_analyst",
+      "risk_manager",
+      "trader"
+    ],
+    "valid_until": "2026-02-06T18:00:00-06:00",
+    "status": "active",
+    "version": "2.0"
+  }
+}

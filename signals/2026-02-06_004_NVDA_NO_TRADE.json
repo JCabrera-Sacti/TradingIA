@@ -1,0 +1,223 @@
+{
+  "signal_id": "2026-02-06_004",
+  "timestamp": "2026-02-06T01:29:58.486458",
+  "instrument": "NVDA",
+  "instrument_name": "NVIDIA Corporation",
+  "session": "regular",
+  "decision": {
+    "action": "NO_TRADE",
+    "direction": null,
+    "confidence": 0.7,
+    "summary": "Correccion significativa en tendencia alcista de largo plazo. RSI acercandose a sobreventa (34.3). Esperar estabilizacion antes de buscar entrada larga en la tendencia principal."
+  },
+  "market_data": {
+    "price": 171.88,
+    "price_change_pct": -6.27,
+    "volume_ratio": 1.93
+  },
+  "macro_analyst": {
+    "environment": "RISK-OFF",
+    "environment_description": "Ambiente desfavorable para tech/growth. VIX elevado y rotacion fuera de tech.",
+    "correlations": {
+      "VIX": {
+        "value": 21.77,
+        "change_pct": 16.79,
+        "impact": "NEGATIVO"
+      },
+      "SP500": {
+        "value": 6798.4,
+        "change_pct": -1.23,
+        "impact": "NEGATIVO"
+      }
+    },
+    "macro_bias": "BAJISTA corto plazo, NEUTRAL largo plazo",
+    "macro_reasoning": "Tech bajo presion por ambiente risk-off. Sin embargo, NVDA tiene fundamentales fuertes (AI) que deberian soportar en el largo plazo."
+  },
+  "technical_analyst": {
+    "overall_bias": "FUERTEMENTE BAJISTA",
+    "structure": "Correccion dentro de tendencia alcista mayor. Precio -5% debajo de EMA9, -7% debajo de EMA21.",
+    "timeframes": {
+      "1D": {
+        "bias": "FUERTEMENTE BAJISTA",
+        "price": 171.88,
+        "change_pct": -6.27,
+        "rsi": {
+          "value": 34.3,
+          "zone": "debil",
+          "interpretation": "Acercandose a sobreventa"
+        },
+        "macd": {
+          "histogram": -5.56,
+          "trend": "decreciente"
+        },
+        "adx": {
+          "value": 37.6,
+          "interpretation": "Tendencia bajista fuerte"
+        },
+        "atr": {
+          "value": 16.41,
+          "suggested_sl": 24.62
+        },
+        "emas": {
+          "ema_9": {
+            "value": 180.9,
+            "distance_pct": -4.99
+          },
+          "ema_21": {
+            "value": 184.9,
+            "distance_pct": -7.04
+          }
+        }
+      }
+    },
+    "key_levels": {
+      "resistances": [
+        {
+          "level": 180,
+          "type": "dinamico",
+          "description": "EMA9 diaria"
+        },
+        {
+          "level": 185,
+          "type": "dinamico",
+          "description": "EMA21 diaria"
+        },
+        {
+          "level": 200,
+          "type": "psicologico",
+          "description": "Nivel redondo"
+        }
+      ],
+      "supports": [
+        {
+          "level": 165,
+          "type": "tecnico",
+          "description": "Zona de demanda previa"
+        },
+        {
+          "level": 150,
+          "type": "psicologico",
+          "description": "Nivel psicologico"
+        },
+        {
+          "level": 140,
+          "type": "tecnico",
+          "description": "Soporte fuerte"
+        }
+      ]
+    },
+    "divergences": {
+      "detected": false,
+      "type": null,
+      "description": "Sin divergencias detectadas"
+    },
+    "technical_summary": "Correccion agresiva en NVDA. RSI cerca de sobreventa pero sin senales de reversa. Volumen alto (1.93x) en la caida sugiere distribucion. Esperar estabilizacion antes de buscar largos."
+  },
+  "risk_manager": {
+    "current_risk_assessment": "ALTO",
+    "risk_factors": [
+      "Volatilidad elevada en tech",
+      "Sin soporte tecnico probado cerca",
+      "Ambiente macro desfavorable",
+      "Earnings de competidores pueden impactar"
+    ],
+    "position_sizing": {
+      "max_risk_per_trade_pct": 0.75,
+      "recommended_position_size": "REDUCIDO"
+    },
+    "atr_analysis": {
+      "atr_1d": 16.41,
+      "volatility_assessment": "ALTA"
+    }
+  },
+  "trade_reasoning": {
+    "why_no_trade": {
+      "summary": "Esperar confirmacion de soporte o rebote",
+      "reasons": [
+        "Sin patron de reversa confirmado",
+        "Momentum bajista fuerte",
+        "Mejor esperar estabilizacion en $165-170"
+      ]
+    },
+    "why_not_long": {
+      "reasons": [
+        "Sin senal de reversa",
+        "Momentum negativo",
+        "Contexto macro desfavorable"
+      ]
+    },
+    "why_not_short": {
+      "reasons": [
+        "RSI acercandose a sobreventa",
+        "Tendencia LP alcista",
+        "Fundamentales fuertes"
+      ]
+    }
+  },
+  "scenarios": {
+    "scenario_a": {
+      "name": "Rebote a EMA9 - LONG en soporte",
+      "probability": "45%",
+      "trigger_conditions": [
+        "Precio estabiliza en $165-170",
+        "RSI < 30 y gira",
+        "Vela de reversa"
+      ],
+      "entry": {
+        "type": "confirmacion",
+        "zone_min": 165,
+        "zone_max": 172
+      },
+      "stop_loss": {
+        "price": 155,
+        "distance_pts": 15
+      },
+      "take_profits": [
+        {
+          "level": 1,
+          "price": 180,
+          "rr": "1:1"
+        },
+        {
+          "level": 2,
+          "price": 190,
+          "rr": "1:2"
+        }
+      ]
+    }
+  },
+  "alerts": [
+    {
+      "condition": "Precio < $165",
+      "current_value": 171.88,
+      "target_value": 165,
+      "priority": "ALTA"
+    },
+    {
+      "condition": "RSI < 30",
+      "current_value": 34.3,
+      "target_value": 30,
+      "priority": "ALTA"
+    },
+    {
+      "condition": "Precio > $180 (EMA9)",
+      "current_value": 171.88,
+      "target_value": 180,
+      "priority": "MEDIA"
+    }
+  ],
+  "metadata": {
+    "analyst": "Claude Code (SACTI Trading AI)",
+    "model": "claude-opus-4-5-20251101",
+    "analysis_type": "multi-agent",
+    "agents_used": [
+      "technical_analyst",
+      "macro_analyst",
+      "risk_manager",
+      "trader"
+    ],
+    "valid_until": "2026-02-06T18:00:00-06:00",
+    "status": "active",
+    "version": "2.0"
+  }
+}

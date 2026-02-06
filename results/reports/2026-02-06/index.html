@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SACTI Trading AI - 2026-02-06</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0a0a1a; color: #e0e0e0; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { color: #00d4ff; border-bottom: 2px solid #00d4ff; padding-bottom: 15px; }
+        .date { font-size: 1.5em; color: #888; margin-bottom: 30px; }
+
+        /* Summary */
+        .summary { margin-top: 30px; padding: 20px; background: #12122a; border-radius: 10px; }
+        .summary h3 { color: #4ecdc4; margin-bottom: 15px; }
+        .stat { display: inline-block; margin-right: 30px; }
+        .stat-value { font-size: 1.5em; font-weight: bold; color: #00d4ff; }
+        .stat-label { font-size: 0.85em; color: #888; }
+
+        /* Filters */
+        .filters {
+            margin-top: 25px;
+            padding: 20px;
+            background: #12122a;
+            border-radius: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .filter-group label {
+            font-size: 0.8em;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .filter-group select {
+            background: #1a1a3a;
+            border: 1px solid #2d2d5a;
+            color: #e0e0e0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            min-width: 150px;
+            cursor: pointer;
+        }
+        .filter-group select:hover {
+            border-color: #00d4ff;
+        }
+        .filter-group select:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.2);
+        }
+        .filter-checkboxes {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .filter-check {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .filter-check:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        .filter-check input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: #00d4ff;
+        }
+        .filter-check span {
+            font-size: 0.85em;
+        }
+        .filter-check.long-check span { color: #22c55e; }
+        .filter-check.short-check span { color: #ef4444; }
+        .filter-check.wait-check span { color: #f59e0b; }
+        .filter-stats {
+            margin-left: auto;
+            font-size: 0.85em;
+            color: #64748b;
+        }
+        .filter-stats strong {
+            color: #00d4ff;
+        }
+
+        /* Run separator */
+        .run-separator {
+            margin: 40px 0 20px 0;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #1a1a3a 0%, #12122a 100%);
+            border-left: 4px solid #00d4ff;
+            border-radius: 0 10px 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .run-separator.latest {
+            border-left-color: #22c55e;
+            background: linear-gradient(135deg, #1a2a1a 0%, #12122a 100%);
+        }
+        .run-separator.old {
+            border-left-color: #64748b;
+            opacity: 0.8;
+        }
+        .run-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #00d4ff;
+        }
+        .run-separator.latest .run-title {
+            color: #22c55e;
+        }
+        .run-separator.old .run-title {
+            color: #64748b;
+        }
+        .run-meta {
+            font-size: 0.85em;
+            color: #888;
+        }
+        .run-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge-latest {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+        .badge-history {
+            background: rgba(100, 116, 139, 0.2);
+            color: #94a3b8;
+        }
+
+        /* Run stats mini */
+        .run-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85em;
+        }
+        .run-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .run-stat-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        .dot-long { background: #22c55e; }
+        .dot-short { background: #ef4444; }
+        .dot-wait { background: #f59e0b; }
+
+        /* Signal cards */
+        .signal-card {
+            background: #12122a;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .signal-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0,212,255,0.2);
+        }
+        .signal-card.old {
+            opacity: 0.7;
+            background: #0f0f1f;
+        }
+        .signal-card.old:hover {
+            opacity: 1;
+        }
+        .signal-info { flex: 1; }
+        .signal-instrument { font-size: 1.3em; font-weight: bold; color: #00d4ff; }
+        .signal-name { font-size: 0.85em; color: #64748b; }
+        .signal-time { color: #888; font-size: 0.85em; margin-top: 3px; }
+        .signal-bias { color: #888; margin-top: 5px; font-size: 0.9em; }
+        .signal-action {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1em;
+        }
+        .LONG { background: #22c55e; color: white; }
+        .SHORT { background: #ef4444; color: white; }
+        .NO_TRADE { background: #f59e0b; color: black; }
+        .confidence { font-size: 0.85em; color: #888; margin-top: 5px; text-align: center; }
+
+        /* Trading levels */
+        .signal-levels {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 0.75em;
+        }
+        .level {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .level-entry { background: rgba(0, 212, 255, 0.2); color: #00d4ff; }
+        .level-sl { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        .level-tp { background: rgba(34, 197, 94, 0.2); color: #22c55e; }
+
+        /* Charts link */
+        .charts-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        .charts-link:hover {
+            transform: translateY(-2px);
+        }
+
+        /* History section */
+        .history-header {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #1e293b;
+        }
+        .history-title {
+            color: #64748b;
+            font-size: 1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SACTI Trading AI</h1>
+        <div class="date">2026-02-06</div>
+
+        <div class="summary">
+            <h3>Resumen del Dia</h3>
+            <div class="stat">
+                <div class="stat-value">31</div>
+                <div class="stat-label">Senales</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Long</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">7</div>
+                <div class="stat-label">Short</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">16</div>
+                <div class="stat-label">No Trade</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">6</div>
+                <div class="stat-label">Corridas</div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label>Fecha</label>
+                <select id="filterDate" onchange="changeDate(this.value)">
+                    <option value="2026-02-06" selected>2026-02-06</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Activo</label>
+                <select id="filterAsset" onchange="applyFilters()">
+                    <option value="all">Todos los activos</option>
+                    <option value="AAPL">AAPL</option><option value="AMZN">AMZN</option><option value="BTC-USD">BTC-USD</option><option value="EURUSD=X">EURUSD=X</option><option value="GC=F">GC=F</option><option value="GOOG">GOOG</option><option value="META">META</option><option value="MSFT">MSFT</option><option value="NQ=F">NQ=F</option><option value="NVDA">NVDA</option><option value="ORCL">ORCL</option><option value="TSLA">TSLA</option><option value="USDMXN=X">USDMXN=X</option><option value="USOIL">USOIL</option><option value="XAGUSD">XAGUSD</option><option value="XAUUSD">XAUUSD</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Mostrar</label>
+                <div class="filter-checkboxes">
+                    <label class="filter-check long-check">
+                        <input type="checkbox" id="showLong" checked onchange="applyFilters()">
+                        <span>Long</span>
+                    </label>
+                    <label class="filter-check short-check">
+                        <input type="checkbox" id="showShort" checked onchange="applyFilters()">
+                        <span>Short</span>
+                    </label>
+                    <label class="filter-check wait-check">
+                        <input type="checkbox" id="showNoTrade" checked onchange="applyFilters()">
+                        <span>No Trade</span>
+                    </label>
+                </div>
+            </div>
+            <div class="filter-stats">
+                Mostrando: <strong id="visibleCount">31</strong> de 31
+            </div>
+        </div>
+
+        <a href="../../charts/index.html" class="charts-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            Ver Graficos
+        </a>
+
+        <div class="run-separator latest">
+            <div>
+                <span class="run-title">07:11</span>
+                <span class="run-meta"> - 13 senales</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="run-stats">
+                    <div class="run-stat"><div class="run-stat-dot dot-long"></div>4</div>
+                    <div class="run-stat"><div class="run-stat-dot dot-short"></div>5</div>
+                    <div class="run-stat"><div class="run-stat-dot dot-wait"></div>4</div>
+                </div>
+                <span class="run-badge badge-latest">Ultima corrida</span>
+            </div>
+        </div>
+
+        <a href="USDMXNX_SHORT.html" class="signal-card " data-action="SHORT" data-instrument="USDMXN=X">
+            <div class="signal-info">
+                <div class="signal-instrument">USDMXN=X</div>
+                <div class="signal-name">US Dollar / Mexican Peso</div>
+                <div class="signal-bias">Bias: FUERTEMENTE BAJISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 17.34</span><span class="level level-sl">SL: 17.64</span><span class="level level-tp">TP1: 17.04</span><span class="level level-tp">TP2: 16.74</span></div>
+            </div>
+            <div>
+                <div class="signal-action SHORT">SHORT</div>
+                <div class="confidence">90%</div>
+            </div>
+        </a>
+
+        <a href="AMZN_NO_TRADE.html" class="signal-card " data-action="NO_TRADE" data-instrument="AMZN">
+            <div class="signal-info">
+                <div class="signal-instrument">AMZN</div>
+                <div class="signal-name">Amazon.com Inc.</div>
+                <div class="signal-bias">Bias: FUERTEMENTE BAJISTA</div>
+                
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">76%</div>
+            </div>
+        </a>
+
+        <a href="AAPL_LONG.html" class="signal-card " data-action="LONG" data-instrument="AAPL">
+            <div class="signal-info">
+                <div class="signal-instrument">AAPL</div>
+                <div class="signal-name">Apple Inc.</div>
+                <div class="signal-bias">Bias: FUERTEMENTE ALCISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 268.8</span><span class="level level-sl">SL: 258.5</span><span class="level level-tp">TP1: 279.1</span><span class="level level-tp">TP2: 289.4</span></div>
+            </div>
+            <div>
+                <div class="signal-action LONG">LONG</div>
+                <div class="confidence">90%</div>
+            </div>
+        </a>
+
+        <a href="GOOG_NO_TRADE.html" class="signal-card " data-action="NO_TRADE" data-instrument="GOOG">
+            <div class="signal-info">
+                <div class="signal-instrument">GOOG</div>
+                <div class="signal-name">Alphabet Inc. (Class C)</div>
+                <div class="signal-bias">Bias: NEUTRAL</div>
+                
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">65%</div>
+            </div>
+        </a>
+
+        <a href="META_LONG.html" class="signal-card " data-action="LONG" data-instrument="META">
+            <div class="signal-info">
+                <div class="signal-instrument">META</div>
+                <div class="signal-name">Meta Platforms Inc.</div>
+                <div class="signal-bias">Bias: FUERTEMENTE ALCISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 668.1</span><span class="level level-sl">SL: 629.7</span><span class="level level-tp">TP1: 706.4</span><span class="level level-tp">TP2: 744.8</span></div>
+            </div>
+            <div>
+                <div class="signal-action LONG">LONG</div>
+                <div class="confidence">90%</div>
+            </div>
+        </a>
+
+        <a href="MSFT_SHORT.html" class="signal-card " data-action="SHORT" data-instrument="MSFT">
+            <div class="signal-info">
+                <div class="signal-instrument">MSFT</div>
+                <div class="signal-name">Microsoft Corporation</div>
+                <div class="signal-bias">Bias: FUERTEMENTE BAJISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 400.0</span><span class="level level-sl">SL: 423.8</span><span class="level level-tp">TP1: 376.2</span><span class="level level-tp">TP2: 352.3</span></div>
+            </div>
+            <div>
+                <div class="signal-action SHORT">SHORT</div>
+                <div class="confidence">90%</div>
+            </div>
+        </a>
+
+        <a href="TSLA_SHORT.html" class="signal-card " data-action="SHORT" data-instrument="TSLA">
+            <div class="signal-info">
+                <div class="signal-instrument">TSLA</div>
+                <div class="signal-name">Tesla Inc.</div>
+                <div class="signal-bias">Bias: FUERTEMENTE BAJISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 400.0</span><span class="level level-sl">SL: 424.7</span><span class="level level-tp">TP1: 375.3</span><span class="level level-tp">TP2: 350.7</span></div>
+            </div>
+            <div>
+                <div class="signal-action SHORT">SHORT</div>
+                <div class="confidence">90%</div>
+            </div>
+        </a>
+
+        <a href="NVDA_SHORT.html" class="signal-card " data-action="SHORT" data-instrument="NVDA">
+            <div class="signal-info">
+                <div class="signal-instrument">NVDA</div>
+                <div class="signal-name">NVIDIA Corporation</div>
+                <div class="signal-bias">Bias: FUERTEMENTE BAJISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 181.6</span><span class="level level-sl">SL: 190.4</span><span class="level level-tp">TP1: 172.8</span><span class="level level-tp">TP2: 164.0</span></div>
+            </div>
+            <div>
+                <div class="signal-action SHORT">SHORT</div>
+                <div class="confidence">86%</div>
+            </div>
+        </a>
+
+        <a href="BTCUSD_NO_TRADE.html" class="signal-card " data-action="NO_TRADE" data-instrument="BTC-USD">
+            <div class="signal-info">
+                <div class="signal-instrument">BTC-USD</div>
+                <div class="signal-name">Bitcoin</div>
+                <div class="signal-bias">Bias: FUERTEMENTE BAJISTA</div>
+                
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">90%</div>
+            </div>
+        </a>
+
+        <a href="USOIL_LONG.html" class="signal-card " data-action="LONG" data-instrument="USOIL">
+            <div class="signal-info">
+                <div class="signal-instrument">USOIL</div>
+                <div class="signal-name">Crude Oil WTI (USOIL)</div>
+                <div class="signal-bias">Bias: ALCISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 61.79</span><span class="level level-sl">SL: 58.25</span><span class="level level-tp">TP1: 65.33</span><span class="level level-tp">TP2: 68.87</span></div>
+            </div>
+            <div>
+                <div class="signal-action LONG">LONG</div>
+                <div class="confidence">90%</div>
+            </div>
+        </a>
+
+        <a href="XAGUSD_NO_TRADE.html" class="signal-card " data-action="NO_TRADE" data-instrument="XAGUSD">
+            <div class="signal-info">
+                <div class="signal-instrument">XAGUSD</div>
+                <div class="signal-name">Silver Futures (XAGUSD)</div>
+                <div class="signal-bias">Bias: BAJISTA</div>
+                
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">75%</div>
+            </div>
+        </a>
+
+        <a href="XAUUSD_LONG.html" class="signal-card " data-action="LONG" data-instrument="XAUUSD">
+            <div class="signal-info">
+                <div class="signal-instrument">XAUUSD</div>
+                <div class="signal-name">Gold Futures (XAUUSD)</div>
+                <div class="signal-bias">Bias: FUERTEMENTE ALCISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 4,905</span><span class="level level-sl">SL: 4,524</span><span class="level level-tp">TP1: 5,287</span><span class="level level-tp">TP2: 5,669</span></div>
+            </div>
+            <div>
+                <div class="signal-action LONG">LONG</div>
+                <div class="confidence">90%</div>
+            </div>
+        </a>
+
+        <a href="NQF_SHORT.html" class="signal-card " data-action="SHORT" data-instrument="NQ=F">
+            <div class="signal-info">
+                <div class="signal-instrument">NQ=F</div>
+                <div class="signal-name">Nasdaq 100 Futures</div>
+                <div class="signal-bias">Bias: FUERTEMENTE BAJISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 24,800</span><span class="level level-sl">SL: 25,648</span><span class="level level-tp">TP1: 23,952</span><span class="level level-tp">TP2: 23,103</span></div>
+            </div>
+            <div>
+                <div class="signal-action SHORT">SHORT</div>
+                <div class="confidence">90%</div>
+            </div>
+        </a>
+
+        <div class="history-header">
+            <div class="history-title">Historial de Corridas</div>
+        </div>
+
+        <div class="run-separator old">
+            <div>
+                <span class="run-title">02:46</span>
+                <span class="run-meta"> - 2 senales</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="run-stats">
+                    <div class="run-stat"><div class="run-stat-dot dot-long"></div>0</div>
+                    <div class="run-stat"><div class="run-stat-dot dot-short"></div>0</div>
+                    <div class="run-stat"><div class="run-stat-dot dot-wait"></div>2</div>
+                </div>
+                <span class="run-badge badge-history">Corrida #5</span>
+            </div>
+        </div>
+
+        <a href="GOOG_NO_TRADE.html" class="signal-card old" data-action="NO_TRADE" data-instrument="GOOG">
+            <div class="signal-info">
+                <div class="signal-instrument">GOOG</div>
+                <div class="signal-name">Alphabet Inc. (Class C)</div>
+                <div class="signal-bias">Bias: NEUTRAL</div>
+                
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">65%</div>
+            </div>
+        </a>
+
+        <a href="XAGUSD_NO_TRADE.html" class="signal-card old" data-action="NO_TRADE" data-instrument="XAGUSD">
+            <div class="signal-info">
+                <div class="signal-instrument">XAGUSD</div>
+                <div class="signal-name">Silver Futures (XAGUSD)</div>
+                <div class="signal-bias">Bias: BAJISTA</div>
+                
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">75%</div>
+            </div>
+        </a>
+
+        <div class="run-separator old">
+            <div>
+                <span class="run-title">02:33</span>
+                <span class="run-meta"> - 7 senales</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="run-stats">
+                    <div class="run-stat"><div class="run-stat-dot dot-long"></div>3</div>
+                    <div class="run-stat"><div class="run-stat-dot dot-short"></div>2</div>
+                    <div class="run-stat"><div class="run-stat-dot dot-wait"></div>2</div>
+                </div>
+                <span class="run-badge badge-history">Corrida #4</span>
+            </div>
+        </div>
+
+        <a href="GOOG_NO_TRADE.html" class="signal-card old" data-action="NO_TRADE" data-instrument="GOOG">
+            <div class="signal-info">
+                <div class="signal-instrument">GOOG</div>
+                <div class="signal-name">Alphabet Inc. (Class C)</div>
+                <div class="signal-bias">Bias: NEUTRAL</div>
+                
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">65%</div>
+            </div>
+        </a>
+
+        <a href="META_LONG.html" class="signal-card old" data-action="LONG" data-instrument="META">
+            <div class="signal-info">
+                <div class="signal-instrument">META</div>
+                <div class="signal-name">Meta Platforms Inc.</div>
+                <div class="signal-bias">Bias: FUERTEMENTE ALCISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 668.1</span><span class="level level-sl">SL: 629.7</span><span class="level level-tp">TP1: 706.4</span><span class="level level-tp">TP2: 744.8</span></div>
+            </div>
+            <div>
+                <div class="signal-action LONG">LONG</div>
+                <div class="confidence">90%</div>
+            </div>
+        </a>
+
+        <a href="USOIL_LONG.html" class="signal-card old" data-action="LONG" data-instrument="USOIL">
+            <div class="signal-info">
+                <div class="signal-instrument">USOIL</div>
+                <div class="signal-name">Crude Oil WTI (USOIL)</div>
+                <div class="signal-bias">Bias: FUERTEMENTE ALCISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 63.43</span><span class="level level-sl">SL: 59.89</span><span class="level level-tp">TP1: 66.97</span><span class="level level-tp">TP2: 70.51</span></div>
+            </div>
+            <div>
+                <div class="signal-action LONG">LONG</div>
+                <div class="confidence">90%</div>
+            </div>
+        </a>
+
+        <a href="XAGUSD_NO_TRADE.html" class="signal-card old" data-action="NO_TRADE" data-instrument="XAGUSD">
+            <div class="signal-info">
+                <div class="signal-instrument">XAGUSD</div>
+                <div class="signal-name">Silver Futures (XAGUSD)</div>
+                <div class="signal-bias">Bias: BAJISTA</div>
+                
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">75%</div>
+            </div>
+        </a>
+
+        <a href="TSLA_SHORT.html" class="signal-card old" data-action="SHORT" data-instrument="TSLA">
+            <div class="signal-info">
+                <div class="signal-instrument">TSLA</div>
+                <div class="signal-name">Tesla Inc.</div>
+                <div class="signal-bias">Bias: FUERTEMENTE BAJISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 400.0</span><span class="level level-sl">SL: 424.7</span><span class="level level-tp">TP1: 375.3</span><span class="level level-tp">TP2: 350.7</span></div>
+            </div>
+            <div>
+                <div class="signal-action SHORT">SHORT</div>
+                <div class="confidence">90%</div>
+            </div>
+        </a>
+
+        <a href="NVDA_SHORT.html" class="signal-card old" data-action="SHORT" data-instrument="NVDA">
+            <div class="signal-info">
+                <div class="signal-instrument">NVDA</div>
+                <div class="signal-name">NVIDIA Corporation</div>
+                <div class="signal-bias">Bias: FUERTEMENTE BAJISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 181.6</span><span class="level level-sl">SL: 190.4</span><span class="level level-tp">TP1: 172.8</span><span class="level level-tp">TP2: 164.0</span></div>
+            </div>
+            <div>
+                <div class="signal-action SHORT">SHORT</div>
+                <div class="confidence">86%</div>
+            </div>
+        </a>
+
+        <a href="GCF_LONG.html" class="signal-card old" data-action="LONG" data-instrument="GC=F">
+            <div class="signal-info">
+                <div class="signal-instrument">GC=F</div>
+                <div class="signal-name">Gold Futures (XAUUSD)</div>
+                <div class="signal-bias">Bias: ALCISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 4,805</span><span class="level level-sl">SL: 4,427</span><span class="level level-tp">TP1: 5,182</span><span class="level level-tp">TP2: 5,560</span></div>
+            </div>
+            <div>
+                <div class="signal-action LONG">LONG</div>
+                <div class="confidence">85%</div>
+            </div>
+        </a>
+
+        <div class="run-separator old">
+            <div>
+                <span class="run-title">01:29</span>
+                <span class="run-meta"> - 7 senales</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="run-stats">
+                    <div class="run-stat"><div class="run-stat-dot dot-long"></div>0</div>
+                    <div class="run-stat"><div class="run-stat-dot dot-short"></div>0</div>
+                    <div class="run-stat"><div class="run-stat-dot dot-wait"></div>7</div>
+                </div>
+                <span class="run-badge badge-history">Corrida #3</span>
+            </div>
+        </div>
+
+        <a href="USDMXNX_NO_TRADE.html" class="signal-card old" data-action="NO_TRADE" data-instrument="USDMXN=X">
+            <div class="signal-info">
+                <div class="signal-instrument">USDMXN=X</div>
+                <div class="signal-name">US Dollar / Mexican Peso</div>
+                <div class="signal-bias">Bias: BAJISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 17.45</span><span class="level level-sl">SL: 17.80</span><span class="level level-tp">TP1: 17.20</span><span class="level level-tp">TP2: 17.00</span></div>
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">60%</div>
+            </div>
+        </a>
+
+        <a href="EURUSDX_NO_TRADE.html" class="signal-card old" data-action="NO_TRADE" data-instrument="EURUSD=X">
+            <div class="signal-info">
+                <div class="signal-instrument">EURUSD=X</div>
+                <div class="signal-name">Euro / US Dollar</div>
+                <div class="signal-bias">Bias: NEUTRAL</div>
+                <div class="signal-levels"><span class="level level-entry">E: 1.1900</span><span class="level level-sl">SL: 1.1750</span><span class="level level-tp">TP1: 1.2100</span></div>
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">65%</div>
+            </div>
+        </a>
+
+        <a href="ORCL_NO_TRADE.html" class="signal-card old" data-action="NO_TRADE" data-instrument="ORCL">
+            <div class="signal-info">
+                <div class="signal-instrument">ORCL</div>
+                <div class="signal-name">Oracle Corporation</div>
+                <div class="signal-bias">Bias: FUERTEMENTE BAJISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 130.0</span><span class="level level-sl">SL: 120.0</span><span class="level level-tp">TP1: 155.0</span><span class="level level-tp">TP2: 170.0</span></div>
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">70%</div>
+            </div>
+        </a>
+
+        <a href="MSFT_NO_TRADE.html" class="signal-card old" data-action="NO_TRADE" data-instrument="MSFT">
+            <div class="signal-info">
+                <div class="signal-instrument">MSFT</div>
+                <div class="signal-name">Microsoft Corporation</div>
+                <div class="signal-bias">Bias: FUERTEMENTE BAJISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 385.0</span><span class="level level-sl">SL: 370.0</span><span class="level level-tp">TP1: 426.0</span><span class="level level-tp">TP2: 446.0</span></div>
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">68%</div>
+            </div>
+        </a>
+
+        <a href="NVDA_NO_TRADE.html" class="signal-card old" data-action="NO_TRADE" data-instrument="NVDA">
+            <div class="signal-info">
+                <div class="signal-instrument">NVDA</div>
+                <div class="signal-name">NVIDIA Corporation</div>
+                <div class="signal-bias">Bias: FUERTEMENTE BAJISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 165.0</span><span class="level level-sl">SL: 155.0</span><span class="level level-tp">TP1: 180.0</span><span class="level level-tp">TP2: 190.0</span></div>
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">70%</div>
+            </div>
+        </a>
+
+        <a href="TSLA_NO_TRADE.html" class="signal-card old" data-action="NO_TRADE" data-instrument="TSLA">
+            <div class="signal-info">
+                <div class="signal-instrument">TSLA</div>
+                <div class="signal-name">Tesla Inc.</div>
+                <div class="signal-bias">Bias: FUERTEMENTE BAJISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 375.0</span><span class="level level-sl">SL: 350.0</span><span class="level level-tp">TP1: 418.0</span></div>
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">72%</div>
+            </div>
+        </a>
+
+        <a href="BTCUSD_NO_TRADE.html" class="signal-card old" data-action="NO_TRADE" data-instrument="BTC-USD">
+            <div class="signal-info">
+                <div class="signal-instrument">BTC-USD</div>
+                <div class="signal-name">Bitcoin (BTC/USD)</div>
+                <div class="signal-bias">Bias: FUERTEMENTE BAJISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 63,000</span><span class="level level-sl">SL: 60,000</span><span class="level level-tp">TP1: 70,000</span><span class="level level-tp">TP2: 73,800</span></div>
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">75%</div>
+            </div>
+        </a>
+
+        <div class="run-separator old">
+            <div>
+                <span class="run-title">00:50</span>
+                <span class="run-meta"> - 1 senales</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="run-stats">
+                    <div class="run-stat"><div class="run-stat-dot dot-long"></div>1</div>
+                    <div class="run-stat"><div class="run-stat-dot dot-short"></div>0</div>
+                    <div class="run-stat"><div class="run-stat-dot dot-wait"></div>0</div>
+                </div>
+                <span class="run-badge badge-history">Corrida #2</span>
+            </div>
+        </div>
+
+        <a href="GCF_LONG.html" class="signal-card old" data-action="LONG" data-instrument="GC=F">
+            <div class="signal-info">
+                <div class="signal-instrument">GC=F</div>
+                <div class="signal-name">Gold Futures (XAUUSD)</div>
+                <div class="signal-bias">Bias: ALCISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 4,855</span><span class="level level-sl">SL: 4,800</span><span class="level level-tp">TP1: 4,890</span><span class="level level-tp">TP2: 4,950</span><span class="level level-tp">TP3: 5,000</span></div>
+            </div>
+            <div>
+                <div class="signal-action LONG">LONG</div>
+                <div class="confidence">72%</div>
+            </div>
+        </a>
+
+        <div class="run-separator old">
+            <div>
+                <span class="run-title">00:25</span>
+                <span class="run-meta"> - 1 senales</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="run-stats">
+                    <div class="run-stat"><div class="run-stat-dot dot-long"></div>0</div>
+                    <div class="run-stat"><div class="run-stat-dot dot-short"></div>0</div>
+                    <div class="run-stat"><div class="run-stat-dot dot-wait"></div>1</div>
+                </div>
+                <span class="run-badge badge-history">Corrida #1</span>
+            </div>
+        </div>
+
+        <a href="NQF_NO_TRADE.html" class="signal-card old" data-action="NO_TRADE" data-instrument="NQ=F">
+            <div class="signal-info">
+                <div class="signal-instrument">NQ=F</div>
+                <div class="signal-name">Nasdaq 100 Futures</div>
+                <div class="signal-bias">Bias: FUERTEMENTE_BAJISTA</div>
+                <div class="signal-levels"><span class="level level-entry">E: 24,580</span><span class="level level-sl">SL: 24,660</span><span class="level level-tp">TP1: 24,450</span><span class="level level-tp">TP2: 24,300</span><span class="level level-tp">TP3: 24,000</span></div>
+            </div>
+            <div>
+                <div class="signal-action NO_TRADE">NO_TRADE</div>
+                <div class="confidence">65%</div>
+            </div>
+        </a>
+
+    </div>
+
+    <script>
+        function changeDate(date) {
+            // Navegar al index del dia seleccionado
+            window.location.href = '../' + date + '/index.html';
+        }
+
+        function applyFilters() {
+            const assetFilter = document.getElementById('filterAsset').value;
+            const showLong = document.getElementById('showLong').checked;
+            const showShort = document.getElementById('showShort').checked;
+            const showNoTrade = document.getElementById('showNoTrade').checked;
+
+            const cards = document.querySelectorAll('.signal-card');
+            const separators = document.querySelectorAll('.run-separator');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const action = card.dataset.action;
+                const instrument = card.dataset.instrument;
+
+                let showByAction = false;
+                if (action === 'LONG' && showLong) showByAction = true;
+                if (action === 'SHORT' && showShort) showByAction = true;
+                if (action === 'NO_TRADE' && showNoTrade) showByAction = true;
+
+                let showByAsset = (assetFilter === 'all' || instrument === assetFilter);
+
+                if (showByAction && showByAsset) {
+                    card.style.display = '';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Actualizar contador
+            document.getElementById('visibleCount').textContent = visibleCount;
+
+            // Ocultar separadores de corrida si no tienen cards visibles
+            separators.forEach(sep => {
+                let nextEl = sep.nextElementSibling;
+                let hasVisibleCards = false;
+
+                while (nextEl && !nextEl.classList.contains('run-separator') && !nextEl.classList.contains('history-header')) {
+                    if (nextEl.classList.contains('signal-card') && nextEl.style.display !== 'none') {
+                        hasVisibleCards = true;
+                        break;
+                    }
+                    nextEl = nextEl.nextElementSibling;
+                }
+
+                sep.style.display = hasVisibleCards ? '' : 'none';
+            });
+
+            // Ocultar header de historial si no hay corridas visibles despues
+            const historyHeader = document.querySelector('.history-header');
+            if (historyHeader) {
+                let nextEl = historyHeader.nextElementSibling;
+                let hasVisibleSeparator = false;
+
+                while (nextEl) {
+                    if (nextEl.classList.contains('run-separator') && nextEl.style.display !== 'none') {
+                        hasVisibleSeparator = true;
+                        break;
+                    }
+                    nextEl = nextEl.nextElementSibling;
+                }
+
+                historyHeader.style.display = hasVisibleSeparator ? '' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>

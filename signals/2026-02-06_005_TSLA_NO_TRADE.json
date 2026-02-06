@@ -1,0 +1,182 @@
+{
+  "signal_id": "2026-02-06_005",
+  "timestamp": "2026-02-06T01:29:58.486458",
+  "instrument": "TSLA",
+  "instrument_name": "Tesla Inc.",
+  "session": "regular",
+  "decision": {
+    "action": "NO_TRADE",
+    "direction": null,
+    "confidence": 0.72,
+    "summary": "Correccion significativa con RSI en 34. Alta volatilidad por naturaleza del activo. Esperar soporte claro antes de buscar entradas."
+  },
+  "market_data": {
+    "price": 397.21,
+    "price_change_pct": -3.68,
+    "volume_ratio": 1.41
+  },
+  "macro_analyst": {
+    "environment": "RISK-OFF",
+    "environment_description": "Ambiente negativo para growth stocks. TSLA particularmente sensible a sentimiento.",
+    "macro_bias": "BAJISTA",
+    "macro_reasoning": "TSLA es beta alto al mercado. En ambiente risk-off, la presion vendedora es mayor. Ademas, noticias especificas de la empresa pueden amplificar movimientos."
+  },
+  "technical_analyst": {
+    "overall_bias": "FUERTEMENTE BAJISTA",
+    "structure": "Correccion profunda. Precio -5% debajo de EMA9, -10% debajo de EMA50.",
+    "timeframes": {
+      "1D": {
+        "bias": "FUERTEMENTE BAJISTA",
+        "price": 397.21,
+        "change_pct": -3.68,
+        "rsi": {
+          "value": 34.0,
+          "zone": "debil"
+        },
+        "macd": {
+          "histogram": -17.66,
+          "trend": "decreciente"
+        },
+        "adx": {
+          "value": 36.5,
+          "interpretation": "Tendencia bajista fuerte"
+        },
+        "atr": {
+          "value": 28.24,
+          "suggested_sl": 42.36
+        },
+        "emas": {
+          "ema_9": {
+            "value": 418.07,
+            "distance_pct": -4.99
+          },
+          "ema_50": {
+            "value": 439.74,
+            "distance_pct": -9.67
+          }
+        }
+      }
+    },
+    "key_levels": {
+      "resistances": [
+        {
+          "level": 418,
+          "type": "dinamico",
+          "description": "EMA9"
+        },
+        {
+          "level": 440,
+          "type": "dinamico",
+          "description": "EMA50"
+        },
+        {
+          "level": 450,
+          "type": "psicologico",
+          "description": "Nivel redondo"
+        }
+      ],
+      "supports": [
+        {
+          "level": 380,
+          "type": "tecnico",
+          "description": "Soporte reciente"
+        },
+        {
+          "level": 350,
+          "type": "psicologico",
+          "description": "Nivel psicologico"
+        },
+        {
+          "level": 320,
+          "type": "historico",
+          "description": "Zona de demanda fuerte"
+        }
+      ]
+    },
+    "divergences": {
+      "detected": false
+    },
+    "technical_summary": "Tendencia bajista clara. RSI debil pero no en sobreventa extrema. Sin senales de reversa. TSLA es muy volatil - requiere confirmacion clara antes de entrar."
+  },
+  "risk_manager": {
+    "current_risk_assessment": "MUY ALTO",
+    "risk_factors": [
+      "TSLA tiene volatilidad extrema por naturaleza",
+      "ATR diario de $28 = movimientos de 7%+ son normales",
+      "Sensible a tweets y noticias",
+      "Sin soporte tecnico cercano probado"
+    ],
+    "position_sizing": {
+      "max_risk_per_trade_pct": 0.5,
+      "recommended_position_size": "REDUCIDO - activo muy volatil"
+    },
+    "atr_analysis": {
+      "atr_1d": 28.24,
+      "volatility_assessment": "MUY ALTA"
+    }
+  },
+  "trade_reasoning": {
+    "why_no_trade": {
+      "summary": "Alta volatilidad sin setup claro",
+      "reasons": [
+        "Volatilidad extrema de TSLA",
+        "Sin patron de reversa",
+        "Riesgo de noticias inesperadas",
+        "Esperar consolidacion en soporte"
+      ]
+    }
+  },
+  "scenarios": {
+    "scenario_a": {
+      "name": "Rebote desde $380 - LONG",
+      "probability": "40%",
+      "trigger_conditions": [
+        "Test de $380",
+        "RSI < 30",
+        "Patron de reversa"
+      ],
+      "entry": {
+        "zone_min": 375,
+        "zone_max": 385
+      },
+      "stop_loss": {
+        "price": 350
+      },
+      "take_profits": [
+        {
+          "level": 1,
+          "price": 418,
+          "rr": "1:1.3"
+        }
+      ]
+    }
+  },
+  "alerts": [
+    {
+      "condition": "Precio < $380",
+      "current_value": 397.21,
+      "target_value": 380,
+      "priority": "ALTA"
+    },
+    {
+      "condition": "RSI < 30",
+      "current_value": 34.0,
+      "target_value": 30,
+      "priority": "MEDIA"
+    }
+  ],
+  "metadata": {
+    "analyst": "Claude Code (SACTI Trading AI)",
+    "model": "claude-opus-4-5-20251101",
+    "analysis_type": "multi-agent",
+    "agents_used": [
+      "technical_analyst",
+      "macro_analyst",
+      "risk_manager",
+      "trader"
+    ],
+    "valid_until": "2026-02-06T18:00:00-06:00",
+    "status": "active",
+    "version": "2.0"
+  }
+}

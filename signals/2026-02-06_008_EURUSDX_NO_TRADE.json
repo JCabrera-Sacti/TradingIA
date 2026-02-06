@@ -1,0 +1,224 @@
+{
+  "signal_id": "2026-02-06_008",
+  "timestamp": "2026-02-06T01:29:58.563905",
+  "instrument": "EURUSD=X",
+  "instrument_name": "Euro / US Dollar",
+  "session": "forex 24/5",
+  "decision": {
+    "action": "NO_TRADE",
+    "direction": null,
+    "confidence": 0.65,
+    "summary": "Par en consolidacion sin direccion clara. RSI neutral (51.6). Esperar rompimiento de rango para tomar posicion."
+  },
+  "market_data": {
+    "price": 1.18,
+    "price_change_pct": -0.08,
+    "volume_ratio": 1.0
+  },
+  "macro_analyst": {
+    "environment": "NEUTRAL",
+    "environment_description": "DXY estable. Diferencial de tasas favorece USD pero risk-off puede apoyar EUR como refugio parcial.",
+    "correlations": {
+      "DXY": {
+        "value": 97.85,
+        "change_pct": 0.03,
+        "impact": "NEUTRAL"
+      },
+      "US10Y": {
+        "value": 4.21,
+        "change_pct": -1.52,
+        "impact": "LIGERAMENTE NEGATIVO USD"
+      }
+    },
+    "macro_bias": "NEUTRAL",
+    "macro_reasoning": "Sin catalizador claro para mover el par. Yields bajando ligeramente favorece EUR, pero DXY estable. Esperar datos economicos o comentarios de bancos centrales."
+  },
+  "technical_analyst": {
+    "overall_bias": "NEUTRAL",
+    "structure": "Consolidacion lateral. Precio cerca de todas las EMAs (+/-1%).",
+    "timeframes": {
+      "1D": {
+        "bias": "NEUTRAL",
+        "price": 1.18,
+        "change_pct": -0.08,
+        "rsi": {
+          "value": 51.6,
+          "zone": "neutral"
+        },
+        "macd": {
+          "histogram": -0.002,
+          "trend": "neutral"
+        },
+        "adx": {
+          "value": 33.7,
+          "interpretation": "Tendencia presente pero perdiendo fuerza"
+        },
+        "atr": {
+          "value": 0.011,
+          "suggested_sl": 0.0165
+        },
+        "emas": {
+          "ema_9": {
+            "value": 1.18,
+            "distance_pct": -0.28
+          },
+          "ema_21": {
+            "value": 1.18,
+            "distance_pct": 0.0
+          },
+          "ema_50": {
+            "value": 1.17,
+            "distance_pct": 0.56
+          },
+          "ema_200": {
+            "value": 1.16,
+            "distance_pct": 1.7
+          }
+        }
+      }
+    },
+    "key_levels": {
+      "resistances": [
+        {
+          "level": 1.19,
+          "type": "tecnico",
+          "description": "Resistencia reciente"
+        },
+        {
+          "level": 1.2,
+          "type": "psicologico",
+          "description": "Nivel redondo"
+        }
+      ],
+      "supports": [
+        {
+          "level": 1.17,
+          "type": "dinamico",
+          "description": "EMA50"
+        },
+        {
+          "level": 1.16,
+          "type": "dinamico",
+          "description": "EMA200"
+        },
+        {
+          "level": 1.15,
+          "type": "psicologico",
+          "description": "Soporte mayor"
+        }
+      ]
+    },
+    "divergences": {
+      "detected": false
+    },
+    "technical_summary": "EURUSD en rango sin tendencia clara. Todos los indicadores neutrales. Operar rompimientos cuando ocurran, no anticipar."
+  },
+  "risk_manager": {
+    "current_risk_assessment": "BAJO",
+    "risk_factors": [
+      "Volatilidad baja actualmente",
+      "Eventos de bancos centrales pueden mover el par",
+      "Sin setup claro = sin trade"
+    ],
+    "position_sizing": {
+      "max_risk_per_trade_pct": 1.0,
+      "recommended_position_size": "NORMAL cuando haya setup"
+    },
+    "atr_analysis": {
+      "atr_1d": 0.011,
+      "volatility_assessment": "BAJA"
+    }
+  },
+  "trade_reasoning": {
+    "why_no_trade": {
+      "summary": "Sin tendencia = sin edge",
+      "reasons": [
+        "RSI perfectamente neutral (51.6)",
+        "Precio en medio de EMAs",
+        "MACD sin momentum",
+        "Esperar rompimiento de 1.17 o 1.19"
+      ]
+    }
+  },
+  "scenarios": {
+    "scenario_a": {
+      "name": "Breakout alcista - LONG",
+      "probability": "30%",
+      "trigger_conditions": [
+        "Cierre diario > 1.19",
+        "RSI > 55",
+        "DXY rompe 97"
+      ],
+      "entry": {
+        "zone_min": 1.19,
+        "zone_max": 1.195
+      },
+      "stop_loss": {
+        "price": 1.175
+      },
+      "take_profits": [
+        {
+          "level": 1,
+          "price": 1.21,
+          "rr": "1:1.3"
+        }
+      ]
+    },
+    "scenario_b": {
+      "name": "Breakdown bajista - SHORT",
+      "probability": "30%",
+      "trigger_conditions": [
+        "Cierre diario < 1.165",
+        "DXY > 98.5"
+      ],
+      "entry": {
+        "zone_min": 1.16,
+        "zone_max": 1.165
+      },
+      "stop_loss": {
+        "price": 1.18
+      },
+      "take_profits": [
+        {
+          "level": 1,
+          "price": 1.14,
+          "rr": "1:1.5"
+        }
+      ]
+    }
+  },
+  "alerts": [
+    {
+      "condition": "Precio > 1.19",
+      "current_value": 1.18,
+      "target_value": 1.19,
+      "priority": "MEDIA"
+    },
+    {
+      "condition": "Precio < 1.165",
+      "current_value": 1.18,
+      "target_value": 1.165,
+      "priority": "MEDIA"
+    },
+    {
+      "condition": "DXY > 98.5 o < 97",
+      "current_value": 97.85,
+      "target_value": "98.5/97",
+      "priority": "MEDIA"
+    }
+  ],
+  "metadata": {
+    "analyst": "Claude Code (SACTI Trading AI)",
+    "model": "claude-opus-4-5-20251101",
+    "analysis_type": "multi-agent",
+    "agents_used": [
+      "technical_analyst",
+      "macro_analyst",
+      "risk_manager",
+      "trader"
+    ],
+    "valid_until": "2026-02-06T18:00:00-06:00",
+    "status": "active",
+    "version": "2.0"
+  }
+}

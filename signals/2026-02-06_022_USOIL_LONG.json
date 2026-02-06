@@ -1,0 +1,417 @@
+{
+  "signal_id": "2026-02-06_022",
+  "timestamp": "2026-02-06T07:11:34.641754",
+  "instrument": "USOIL",
+  "instrument_name": "Crude Oil WTI (USOIL)",
+  "session": "futures",
+  "decision": {
+    "action": "LONG",
+    "direction": "BUY",
+    "confidence": 0.9,
+    "summary": "Señales tecnicas favorecen LONG. Tendencia muy fuerte. Bias diario alcista; Cruce de EMAs alcista"
+  },
+  "market_data": {
+    "price": 62.61,
+    "price_change_pct": -1.074,
+    "volume_ratio": 0.49
+  },
+  "macro_analyst": {
+    "environment": "CAUTELOSO",
+    "environment_description": "Volatilidad elevada, precaucion",
+    "correlations": {
+      "VIX": {
+        "value": 20.23,
+        "change_pct": -7.07,
+        "interpretation": ""
+      },
+      "SP500": {
+        "value": 6798.4,
+        "change_pct": -1.23,
+        "interpretation": ""
+      },
+      "US10Y": {
+        "value": 4.2,
+        "change_pct": -0.24,
+        "interpretation": ""
+      },
+      "DXY": {
+        "value": 97.68,
+        "change_pct": -0.15,
+        "interpretation": ""
+      }
+    },
+    "macro_bias": "NEUTRAL",
+    "macro_reasoning": "Ambiente CAUTELOSO. VIX en 20.23. Volatilidad elevada, precaucion."
+  },
+  "technical_analyst": {
+    "overall_bias": "ALCISTA",
+    "structure": "Precio en $62.61. RSI 54.1. ADX 58.5.",
+    "structure_description": "Señales tecnicas favorecen LONG. Tendencia muy fuerte. Bias diario alcista; Cruce de EMAs alcista",
+    "timeframes": {
+      "1D": {
+        "description": "Contexto diario",
+        "bias": "alcista",
+        "price": 62.61,
+        "change_pct": -1.074,
+        "rsi": {
+          "valor": 54.07,
+          "zona": "neutral"
+        },
+        "macd": {
+          "valor": 1.346,
+          "signal": 1.2601,
+          "histograma": 0.086,
+          "tendencia_histograma": "decreciente"
+        },
+        "adx": {
+          "valor": 58.49,
+          "fuerza_tendencia": "tendencia muy fuerte"
+        },
+        "atr": {
+          "valor": 2.36,
+          "stop_loss_sugerido": 3.54
+        },
+        "volume": {
+          "actual": 171253,
+          "ratio_vs_promedio": 0.49,
+          "nivel": "bajo"
+        },
+        "emas": {
+          "ema_9": {
+            "valor": 63.06,
+            "precio_relativo": "abajo",
+            "distancia_pct": -0.718
+          },
+          "ema_21": {
+            "valor": 61.79,
+            "precio_relativo": "arriba",
+            "distancia_pct": 1.324
+          },
+          "ema_50": {
+            "valor": 60.34,
+            "precio_relativo": "arriba",
+            "distancia_pct": 3.757
+          },
+          "ema_200": {
+            "valor": 59.52,
+            "precio_relativo": "arriba",
+            "distancia_pct": 5.188
+          }
+        },
+        "signals": {
+          "ema_cross": "bullish",
+          "macd_cross": "neutral",
+          "rsi_signal": "neutral"
+        }
+      },
+      "1H": {
+        "description": "Tendencia intradia",
+        "bias": "fuertemente bajista",
+        "price": 62.61,
+        "change_pct": 0.353,
+        "rsi": {
+          "valor": 37.66,
+          "zona": "débil"
+        },
+        "macd": {
+          "valor": -0.1774,
+          "signal": -0.0574,
+          "histograma": -0.1201,
+          "tendencia_histograma": "decreciente"
+        },
+        "adx": {
+          "valor": 17.63,
+          "fuerza_tendencia": "sin tendencia clara"
+        },
+        "atr": {
+          "valor": 0.6,
+          "stop_loss_sugerido": 0.9
+        },
+        "volume": {
+          "actual": 2071,
+          "ratio_vs_promedio": 0.15,
+          "nivel": "bajo"
+        },
+        "emas": {
+          "ema_9": {
+            "valor": 63.17,
+            "precio_relativo": "abajo",
+            "distancia_pct": -0.887
+          },
+          "ema_21": {
+            "valor": 63.4,
+            "precio_relativo": "abajo",
+            "distancia_pct": -1.246
+          },
+          "ema_50": {
+            "valor": 63.49,
+            "precio_relativo": "abajo",
+            "distancia_pct": -1.393
+          },
+          "ema_200": {
+            "valor": 62.93,
+            "precio_relativo": "abajo",
+            "distancia_pct": -0.504
+          }
+        },
+        "signals": {
+          "ema_cross": "bearish",
+          "macd_cross": "neutral",
+          "rsi_signal": "neutral"
+        }
+      },
+      "15m": {
+        "description": "Confirmacion",
+        "bias": "fuertemente bajista",
+        "price": 62.61,
+        "change_pct": 0.353,
+        "rsi": {
+          "valor": 33.75,
+          "zona": "débil"
+        },
+        "macd": {
+          "valor": -0.2887,
+          "signal": -0.2063,
+          "histograma": -0.0824,
+          "tendencia_histograma": "creciente"
+        },
+        "adx": {
+          "valor": 59.44,
+          "fuerza_tendencia": "tendencia muy fuerte"
+        },
+        "atr": {
+          "valor": 0.4,
+          "stop_loss_sugerido": 0.61
+        },
+        "volume": {
+          "actual": 2071,
+          "ratio_vs_promedio": 0.37,
+          "nivel": "bajo"
+        },
+        "emas": {
+          "ema_9": {
+            "valor": 62.92,
+            "precio_relativo": "abajo",
+            "distancia_pct": -0.486
+          },
+          "ema_21": {
+            "valor": 63.23,
+            "precio_relativo": "abajo",
+            "distancia_pct": -0.982
+          },
+          "ema_50": {
+            "valor": 63.45,
+            "precio_relativo": "abajo",
+            "distancia_pct": -1.321
+          },
+          "ema_200": {
+            "valor": 63.51,
+            "precio_relativo": "abajo",
+            "distancia_pct": -1.419
+          }
+        },
+        "signals": {
+          "ema_cross": "bearish",
+          "macd_cross": "neutral",
+          "rsi_signal": "neutral"
+        }
+      },
+      "5m": {
+        "description": "Entrada/salida",
+        "bias": "fuertemente bajista",
+        "price": 62.61,
+        "change_pct": 0.353,
+        "rsi": {
+          "valor": 37.2,
+          "zona": "débil"
+        },
+        "macd": {
+          "valor": -0.1579,
+          "signal": -0.1143,
+          "histograma": -0.0436,
+          "tendencia_histograma": "decreciente"
+        },
+        "adx": {
+          "valor": 39.71,
+          "fuerza_tendencia": "tendencia fuerte"
+        },
+        "atr": {
+          "valor": 0.31,
+          "stop_loss_sugerido": 0.46
+        },
+        "volume": {
+          "actual": 2071,
+          "ratio_vs_promedio": 0.84,
+          "nivel": "normal"
+        },
+        "emas": {
+          "ema_9": {
+            "valor": 62.82,
+            "precio_relativo": "abajo",
+            "distancia_pct": -0.33
+          },
+          "ema_21": {
+            "valor": 62.98,
+            "precio_relativo": "abajo",
+            "distancia_pct": -0.585
+          },
+          "ema_50": {
+            "valor": 63.23,
+            "precio_relativo": "abajo",
+            "distancia_pct": -0.985
+          },
+          "ema_200": {
+            "valor": 63.52,
+            "precio_relativo": "abajo",
+            "distancia_pct": -1.426
+          }
+        },
+        "signals": {
+          "ema_cross": "bearish",
+          "macd_cross": "neutral",
+          "rsi_signal": "neutral"
+        }
+      }
+    },
+    "key_levels": {
+      "resistances": [
+        {
+          "level": 63.06,
+          "type": "dinamico",
+          "description": "EMA_9 diaria"
+        }
+      ],
+      "supports": [
+        {
+          "level": 61.79,
+          "type": "dinamico",
+          "description": "EMA_21 diaria"
+        },
+        {
+          "level": 60.34,
+          "type": "dinamico",
+          "description": "EMA_50 diaria"
+        },
+        {
+          "level": 59.52,
+          "type": "dinamico",
+          "description": "EMA_200 diaria"
+        }
+      ]
+    },
+    "divergences": {
+      "detected": false,
+      "type": null,
+      "description": "Analisis automatico - revisar manualmente para divergencias"
+    },
+    "technical_summary": "Señales tecnicas favorecen LONG. Tendencia muy fuerte. Bias diario alcista; Cruce de EMAs alcista"
+  },
+  "risk_manager": {
+    "current_risk_assessment": "MODERADO",
+    "risk_factors": [
+      "VIX en 20.23",
+      "ATR diario: 2.36",
+      "Volumen bajo"
+    ],
+    "position_sizing": {
+      "max_risk_per_trade_pct": 1.0,
+      "max_daily_loss_pct": 3.0,
+      "max_trades_per_day": 5,
+      "recommended_position_size": "NORMAL"
+    },
+    "atr_analysis": {
+      "atr_1d": 2.36,
+      "volatility_assessment": "ALTA"
+    },
+    "suggested_parameters": {
+      "stop_loss_method": "ATR-based",
+      "stop_loss_multiplier": 1.5,
+      "take_profit_min_rr": 1.5,
+      "trailing_stop_activation": "1R de profit"
+    }
+  },
+  "trade_reasoning": {
+    "why_trade": {
+      "summary": "Señales tecnicas favorecen LONG. Tendencia muy fuerte. Bias diario alcista; Cruce de EMAs alcista",
+      "reasons": [
+        "Bias tecnico: alcista",
+        "RSI: 54.1 (neutral)",
+        "Tendencia ADX: tendencia muy fuerte",
+        "EMA signal: bullish"
+      ]
+    }
+  },
+  "scenarios": {
+    "scenario_a": {
+      "name": "LONG - Entrada en soporte",
+      "probability": "50%",
+      "trigger_conditions": [
+        "Precio retrocede a zona $61.79",
+        "RSI muestra divergencia o rebota",
+        "Vela de rechazo alcista en soporte"
+      ],
+      "entry": {
+        "type": "limit",
+        "zone_min": 61.67,
+        "zone_max": 61.91,
+        "ideal_entry": 61.79
+      },
+      "stop_loss": {
+        "price": 58.25,
+        "distance_pts": 3.54,
+        "reason": "Debajo del soporte - invalida setup"
+      },
+      "take_profits": [
+        {
+          "level": 1,
+          "price": 65.33,
+          "rr": "1:1.5",
+          "reason": "Primera resistencia"
+        },
+        {
+          "level": 2,
+          "price": 68.87,
+          "rr": "1:3",
+          "reason": "Extension del movimiento"
+        }
+      ]
+    }
+  },
+  "alerts": [
+    {
+      "condition": "Precio alcanza resistencia $63.06",
+      "current_value": 62.61,
+      "target_value": 63.06,
+      "interpretation": "EMA_9 diaria",
+      "priority": "MEDIA"
+    },
+    {
+      "condition": "Precio alcanza soporte $61.79",
+      "current_value": 62.61,
+      "target_value": 61.79,
+      "interpretation": "EMA_21 diaria",
+      "priority": "MEDIA"
+    },
+    {
+      "condition": "Precio alcanza soporte $60.34",
+      "current_value": 62.61,
+      "target_value": 60.34,
+      "interpretation": "EMA_50 diaria",
+      "priority": "MEDIA"
+    }
+  ],
+  "metadata": {
+    "analyst": "SACTI Trading AI (Automatizado)",
+    "model": "rule-based-v1",
+    "analysis_type": "automated",
+    "agents_used": [
+      "technical_analyst",
+      "macro_analyst",
+      "risk_manager"
+    ],
+    "valid_until": "2026-02-06T19:11:34.641754",
+    "next_review": "2026-02-06T13:11:34.641754",
+    "status": "active",
+    "version": "2.0"
+  }
+}

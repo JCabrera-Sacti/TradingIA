@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>SACTI Trading AI - Reporte</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 20px; background: #0a0a1a; color: #e0e0e0; }
+        h1 { color: #00d4ff; border-bottom: 2px solid #00d4ff; padding-bottom: 10px; }
+        h2 { color: #ff6b6b; margin-top: 30px; }
+        h3 { color: #4ecdc4; margin-top: 20px; }
+        .signal { background: #12122a; border-radius: 10px; padding: 25px; margin: 20px 0; border-left: 4px solid #00d4ff; }
+        .decision-box { background: #1a1a3a; padding: 20px; border-radius: 8px; margin: 15px 0; text-align: center; }
+        .no-trade { border-color: #ffc107; }
+        .long { border-color: #28a745; }
+        .short { border-color: #dc3545; }
+        .action { font-size: 2em; font-weight: bold; }
+        .action.NO_TRADE { color: #ffc107; }
+        .action.LONG { color: #28a745; }
+        .action.SHORT { color: #dc3545; }
+        .confidence { font-size: 1.5em; color: #888; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0; }
+        .card { background: #1a1a3a; padding: 15px; border-radius: 8px; }
+        .card h4 { color: #00d4ff; margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #333; }
+        th { background: #1a1a3a; color: #00d4ff; }
+        .bullish { color: #28a745; }
+        .bearish { color: #dc3545; }
+        .neutral { color: #ffc107; }
+        ul { margin: 5px 0; padding-left: 20px; }
+        li { margin: 5px 0; }
+        .scenario { background: #1a1a3a; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 3px solid #4ecdc4; }
+        .scenario h4 { margin-top: 0; color: #4ecdc4; }
+        .alert { padding: 10px; margin: 5px 0; border-radius: 5px; }
+        .alert.ALTA { background: rgba(220,53,69,0.2); border-left: 3px solid #dc3545; }
+        .alert.MEDIA { background: rgba(255,193,7,0.2); border-left: 3px solid #ffc107; }
+        .footer { text-align: center; margin-top: 40px; padding: 20px; color: #666; border-top: 1px solid #333; }
+    </style>
+</head>
+<body>
+    <h1>SACTI Trading AI - Reporte de Senales</h1>
+    <p>Generado: 2026-02-06 00:45:44</p>
+    <p>Total de senales: 1</p>
+
+    <div class="signal no-trade">
+        <h2>2026-02-06_001 - NQ=F</h2>
+        <p><strong>Fecha:</strong> 2026-02-06T00:25:00-06:00 | <strong>Sesion:</strong> post-market</p>
+
+        <div class="decision-box">
+            <div class="action NO_TRADE">NO_TRADE</div>
+            <div class="confidence">Confianza: 65%</div>
+            <p>RSI en sobreventa pero tendencia bajista muy fuerte. VIX elevado indica ambiente risk-off. Esperar confirmacion de reversion o rebote para short.</p>
+        </div>
+
+        <h3>Macro Analyst</h3>
+        <div class="card">
+            <p><strong>Ambiente:</strong> RISK-OFF - Ambiente cauteloso. No es momento de posiciones agresivas.</p>
+            <p><strong>Bias Macro:</strong> <span class="bearish">BAJISTA</span></p>
+            <table>
+                <tr><th>Indicador</th><th>Valor</th><th>Cambio</th><th>Interpretacion</th></tr>
+                <tr><td>VIX</td><td>21.77</td><td>+16.79%</td><td>ELEVADO - Miedo en el mercado, volatilidad alta</td></tr>
+                <tr><td>SP500</td><td>6,798.40</td><td>-1.23%</td><td>Correlacion bajista confirmada con NQ</td></tr>
+                <tr><td>US10Y</td><td>4.21</td><td>-1.52%</td><td>Yields bajando = flight to safety, dinero busca refugio</td></tr>
+                <tr><td>DXY</td><td>97.82</td><td>+0.00%</td><td>Dolar estable, sin presion adicional</td></tr>
+            </table>
+            <p><strong>Razonamiento:</strong> VIX subiendo fuerte (+16.8%) indica incertidumbre creciente. Bonos subiendo (yields bajando) confirma flight to safety. S&P500 cayendo -1.23% muestra debilidad generalizada en renta variable. El ambiente macro NO favorece posiciones largas en este momento.</p>
+        </div>
+
+        <h3>Technical Analyst</h3>
+        <div class="card">
+            <p><strong>Bias:</strong> <span class="bearish">FUERTEMENTE_BAJISTA</span></p>
+            <p><strong>Estructura:</strong> Lower highs + lower lows en todos los timeframes. Precio operando por debajo de TODAS las EMAs (9, 21, 50, 200).</p>
+
+            <h4>Timeframes</h4>
+            <table>
+                <tr><th>TF</th><th>Bias</th><th>RSI</th><th>MACD</th><th>ADX</th></tr>
+                <tr><td>1D</td><td>BAJISTA</td><td>29.7</td><td>-136.3</td><td>N/A</td></tr>
+                <tr><td>1H</td><td>BAJISTA</td><td>39.4</td><td>12.5</td><td>62.8</td></tr>
+                <tr><td>15m</td><td>BAJISTA</td><td>49.0</td><td>7.0</td><td>27.1</td></tr>
+                <tr><td>5m</td><td>BAJISTA</td><td>44.1</td><td>-8.6</td><td>55.6</td></tr>
+            </table>
+            <div class="grid">
+                <div>
+                    <h4>Resistencias</h4>
+                    <ul>
+                        <li>$24,546 - EMA9 1H + VWAP - Primera resistencia inmediata</li>
+                        <li>$24,660 - EMA21 1H - Resistencia importante</li>
+                        <li>$24,920 - EMA50 1H - Resistencia fuerte</li>
+                        <li>$25,000 - Nivel redondo psicologico</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Soportes</h4>
+                    <ul>
+                        <li>$24,450 - Minimo reciente / Low del dia</li>
+                        <li>$24,300 - Nivel psicologico</li>
+                        <li>$24,000 - Nivel redondo mayor</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h3>Risk Manager</h3>
+        <div class="card">
+            <p><strong>Evaluacion:</strong> ALTO</p>
+            <h4>Factores de Riesgo</h4>
+            <ul>
+                <li>VIX elevado (+16.8%) indica alta volatilidad</li>
+                <li>ADX muy alto (55-62) significa movimientos fuertes</li>
+                <li>RSI en sobreventa puede causar short squeeze violento</li>
+                <li>Bajo volumen puede amplificar movimientos</li>
+            </ul>
+        </div>
+
+        <h3>Razonamiento</h3>
+        <div class="grid">
+            <div class="card">
+                <h4>Por que NO LONG</h4>
+                <p><em>A pesar de RSI en sobreventa, NO es momento de comprar</em></p>
+                <ul>
+                    <li>Tendencia bajista muy fuerte (ADX 55-62) - 'Never catch a falling knife'</li>
+                    <li>Precio debajo de TODAS las EMAs en todos los timeframes</li>
+                    <li>VIX elevado indica que el mercado espera mas volatilidad/caidas</li>
+                    <li>Macro en modo RISK-OFF - dinero saliendo de renta variable</li>
+                    <li>No hay confirmacion de reversion - solo sobreventa no es suficiente</li>
+                    <li>Bajo volumen sugiere falta de interes comprador</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Por que NO SHORT</h4>
+                <p><em>A pesar de tendencia bajista, NO es momento de vender</em></p>
+                <ul>
+                    <li>RSI en 29.7 es sobreventa EXTREMA - alto riesgo de short squeeze</li>
+                    <li>El precio ya cayo significativamente (-2.9% a -4.9% vs EMAs)</li>
+                    <li>MACD en TFs cortos muestra momentum bajista perdiendo fuerza</li>
+                    <li>Posible divergencia alcista en formacion</li>
+                    <li>Entrar short aqui tiene mal risk/reward - el movimiento ya ocurrio</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Escenarios</h3>
+        <div class="scenario">
+            <h4>LONG - Reversion confirmada - Probabilidad: 35%</h4>
+            <p><strong>Condiciones:</strong></p>
+            <ul>
+                <li>RSI 1H cruza arriba de 50</li>
+                <li>Precio cierra arriba de EMA9 1H ($24,546)</li>
+                <li>MACD 1H cruza arriba de su linea de senal</li>
+                <li>Vela de confirmacion alcista (no solo mecha)</li>
+            </ul>
+            <p><strong>Entry:</strong> $24,550 - $24,580</p>
+            <p><strong>Stop Loss:</strong> $24,450 (110 pts) - Debajo del minimo reciente</p>
+            <p><strong>Take Profits:</strong></p>
+            <ul>
+                <li>TP1: $24,660 (R:R 1:0.9) - EMA21 1H</li>
+                <li>TP2: $24,750 (R:R 1:1.7) - Zona de consolidacion previa</li>
+                <li>TP3: $24,920 (R:R 1:3.3) - EMA50 1H</li>
+            </ul>
+            <p><strong>Gestion:</strong> Mover SL a breakeven al alcanzar TP1. Cerrar 50% en TP1, 30% en TP2, 20% en TP3.</p>
+        </div>
+        <div class="scenario">
+            <h4>SHORT - Rebote fallido - Probabilidad: 45%</h4>
+            <p><strong>Condiciones:</strong></p>
+            <ul>
+                <li>Precio rebota a zona $24,546-$24,600</li>
+                <li>RSI 1H sube pero NO supera 50</li>
+                <li>Vela de rechazo bajista (pin bar, engulfing) en zona de resistencia</li>
+                <li>MACD no confirma el rebote</li>
+            </ul>
+            <p><strong>Entry:</strong> $24,550 - $24,600</p>
+            <p><strong>Stop Loss:</strong> $24,660 (80 pts) - Arriba de EMA21 1H</p>
+            <p><strong>Take Profits:</strong></p>
+            <ul>
+                <li>TP1: $24,450 (R:R 1:1.6) - Minimo reciente</li>
+                <li>TP2: $24,300 (R:R 1:3.5) - Nivel psicologico</li>
+                <li>TP3: $24,000 (R:R 1:7.3) - Nivel redondo mayor</li>
+            </ul>
+            <p><strong>Gestion:</strong> Mover SL a breakeven al alcanzar TP1. Cerrar 50% en TP1, 30% en TP2, trail 20% restante.</p>
+        </div>
+        <div class="scenario">
+            <h4>BREAKOUT - Continuacion bajista - Probabilidad: 20%</h4>
+            <p><strong>Condiciones:</strong></p>
+            <ul>
+                <li>Precio rompe $24,400 con volumen</li>
+                <li>Sin rebote previo significativo</li>
+                <li>VIX sigue subiendo</li>
+            </ul>
+            <p><strong>Entry:</strong> $24,380 - $24,400</p>
+            <p><strong>Stop Loss:</strong> $24,500 (110 pts) - Arriba del nivel roto</p>
+            <p><strong>Take Profits:</strong></p>
+            <ul>
+                <li>TP1: $24,300 (R:R 1:0.8) - Nivel psicologico</li>
+                <li>TP2: $24,000 (R:R 1:3.5) - Nivel redondo</li>
+            </ul>
+            <p><strong>Gestion:</strong> Trade agresivo, usar trailing stop de 50 pts despues de TP1.</p>
+        </div>
+
+        <h3>Alertas</h3>
+        <div class="alert ALTA">
+            <strong>RSI 1H > 50</strong><br>
+            Actual: 39.40 → Target: 50.00<br>
+            <em>Senal de reversion alcista - considerar Escenario A</em>
+        </div>
+        <div class="alert ALTA">
+            <strong>Precio > $24,600</strong><br>
+            Actual: 24,528.25 → Target: 24,600.00<br>
+            <em>Posible short squeeze en curso - NO entrar short</em>
+        </div>
+        <div class="alert ALTA">
+            <strong>Precio < $24,400</strong><br>
+            Actual: 24,528.25 → Target: 24,400.00<br>
+            <em>Continuacion bajista confirmada - Escenario C</em>
+        </div>
+        <div class="alert MEDIA">
+            <strong>VIX < 20</strong><br>
+            Actual: 21.77 → Target: 20.00<br>
+            <em>Ambiente de mercado mejora - mas favorable para longs</em>
+        </div>
+        <div class="alert ALTA">
+            <strong>Precio toca $24,546-$24,600</strong><br>
+            Actual: 24,528.25 → Target: 24,570.00<br>
+            <em>Zona de decision - observar reaccion para Escenario A o B</em>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>SACTI Trading AI - Sistema Multi-Agente de Trading</p>
+        <p>Este reporte es solo para fines informativos. No es consejo financiero.</p>
+    </div>
+</body>
+</html>

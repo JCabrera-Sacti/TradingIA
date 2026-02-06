@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SACTI Chart - XAUUSD (1H)</title>
+
+    <!-- AMCharts 5 -->
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/stock.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Dark.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #1e293b;
+            padding: 16px 24px;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .title-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .ticker {
+            font-size: 24px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .instrument-name {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .action-badge {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            border: 1px solid #22c55e;
+        }
+
+        .confidence {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .confidence-value {
+            color: #f8fafc;
+            font-weight: 600;
+        }
+
+        .summary {
+            background: #1e293b;
+            padding: 12px 24px;
+            border-bottom: 1px solid #334155;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        #chartdiv {
+            width: 100%;
+            height: calc(100vh - 160px);
+            min-height: 500px;
+        }
+
+        .legend {
+            background: #1e293b;
+            padding: 12px 24px;
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            border-top: 1px solid #334155;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-line {
+            width: 24px;
+            height: 3px;
+            border-radius: 2px;
+        }
+
+        .legend-zone {
+            width: 24px;
+            height: 16px;
+            border-radius: 4px;
+            border: 1px solid;
+        }
+
+        .timeframe-selector {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tf-btn {
+            padding: 6px 12px;
+            background: #334155;
+            border: none;
+            border-radius: 6px;
+            color: #e2e8f0;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .tf-btn:hover {
+            background: #475569;
+        }
+
+        .tf-btn.active {
+            background: #3b82f6;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: #334155;
+            color: #e2e8f0;
+            border: 1px solid #475569;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title-section">
+            <div>
+                <div class="ticker">XAUUSD</div>
+                <div class="instrument-name">Gold Futures (XAUUSD) - 1H</div>
+            </div>
+            <span class="action-badge">LONG</span>
+        </div>
+        <div class="header-buttons">
+            <span class="confidence">Confianza: <span class="confidence-value">90%</span></span>
+            <a href="../reports/2026-02-06/XAUUSD_LONG.html" class="btn btn-primary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                Ver Reporte
+            </a>
+            <a href="index.html" class="btn btn-secondary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Indice Charts
+            </a>
+        </div>
+    </div>
+
+    <div class="summary">
+        Señales tecnicas favorecen LONG. Tendencia muy fuerte. Bias diario alcista; Cruce de EMAs alcista
+    </div>
+
+    <div id="chartdiv"></div>
+
+    <div class="legend">
+        <div class="legend-item">
+            <div class="legend-line" style="background: #fbbf24;"></div>
+            <span>EMA 9</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-line" style="background: #06b6d4;"></div>
+            <span>EMA 21</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-line" style="background: #f97316;"></div>
+            <span>EMA 50</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-line" style="background: #a855f7;"></div>
+            <span>EMA 200</span>
+        </div>
+        <div class="legend-item" style="margin-left: 24px; padding-left: 24px; border-left: 1px solid #334155;">
+            <div class="legend-line" style="background: #22c55e;"></div>
+            <span>Resistencias</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-line" style="background: #ef4444;"></div>
+            <span>Soportes</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-zone" style="background: rgba(34, 197, 94, 0.15); border-color: #22c55e;"></div>
+            <span>Zona LONG</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-zone" style="background: rgba(239, 68, 68, 0.15); border-color: #ef4444;"></div>
+            <span>Zona SHORT</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-line" style="background: #dc2626;"></div>
+            <span>Stop Loss</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-line" style="background: #0ea5e9;"></div>
+            <span>Take Profit</span>
+        </div>
+    </div>
+
+    <script>
+        // Datos OHLC
+        const ohlcData = [{"date": 1769767200000, "open": 5039.3, "high": 5150.2, "low": 5027.0, "close": 5147.7, "volume": 15150, "ema9": 5189.71, "ema21": 5278.64, "ema50": 5313.27, "ema200": 5080.98}, {"date": 1769770800000, "open": 5146.0, "high": 5173.9, "low": 5114.7, "close": 5164.7, "volume": 13555, "ema9": 5184.71, "ema21": 5268.29, "ema50": 5307.45, "ema200": 5081.82}, {"date": 1769774400000, "open": 5165.3, "high": 5175.6, "low": 5082.6, "close": 5092.0, "volume": 13558, "ema9": 5166.17, "ema21": 5252.26, "ema50": 5299.0, "ema200": 5081.92}, {"date": 1769778000000, "open": 5093.1, "high": 5127.8, "low": 5018.3, "close": 5045.6, "volume": 23045, "ema9": 5142.05, "ema21": 5233.47, "ema50": 5289.06, "ema200": 5081.56}, {"date": 1769781600000, "open": 5046.7, "high": 5142.3, "low": 5039.6, "close": 5061.0, "volume": 29988, "ema9": 5125.84, "ema21": 5217.79, "ema50": 5280.12, "ema200": 5081.35}, {"date": 1769785200000, "open": 5059.7, "high": 5104.0, "low": 5006.3, "close": 5078.8, "volume": 31608, "ema9": 5116.43, "ema21": 5205.16, "ema50": 5272.22, "ema200": 5081.33}, {"date": 1769788800000, "open": 5079.3, "high": 5080.7, "low": 4961.1, "close": 5011.7, "volume": 30024, "ema9": 5095.49, "ema21": 5187.57, "ema50": 5262.01, "ema200": 5080.63}, {"date": 1769792400000, "open": 5009.6, "high": 5012.3, "low": 4825.0, "close": 4874.5, "volume": 46197, "ema9": 5051.29, "ema21": 5159.11, "ema50": 5246.81, "ema200": 5078.58}, {"date": 1769796000000, "open": 4874.4, "high": 4917.0, "low": 4700.4, "close": 4899.6, "volume": 69670, "ema9": 5020.95, "ema21": 5135.52, "ema50": 5233.19, "ema200": 5076.8}, {"date": 1769799600000, "open": 4898.3, "high": 4971.9, "low": 4860.0, "close": 4954.9, "volume": 21131, "ema9": 5007.74, "ema21": 5119.1, "ema50": 5222.28, "ema200": 5075.59}, {"date": 1769803200000, "open": 4955.3, "high": 4956.6, "low": 4828.5, "close": 4870.8, "volume": 17193, "ema9": 4980.35, "ema21": 5096.53, "ema50": 5208.5, "ema200": 5073.55}, {"date": 1769806800000, "open": 4871.2, "high": 4917.9, "low": 4855.5, "close": 4907.5, "volume": 8153, "ema9": 4965.78, "ema21": 5079.34, "ema50": 5196.69, "ema200": 5071.9}, {"date": 1769986800000, "open": 4828.5, "high": 4834.0, "low": 4705.3, "close": 4764.7, "volume": 15367, "ema9": 4925.57, "ema21": 5050.74, "ema50": 5179.75, "ema200": 5068.84}, {"date": 1769990400000, "open": 4765.6, "high": 4905.6, "low": 4763.3, "close": 4790.6, "volume": 16050, "ema9": 4898.57, "ema21": 5027.09, "ema50": 5164.49, "ema200": 5066.07}, {"date": 1769994000000, "open": 4791.3, "high": 4809.2, "low": 4604.3, "close": 4764.8, "volume": 30605, "ema9": 4871.82, "ema21": 5003.24, "ema50": 5148.82, "ema200": 5063.08}, {"date": 1769997600000, "open": 4758.7, "high": 4797.0, "low": 4720.0, "close": 4733.3, "volume": 12611, "ema9": 4844.11, "ema21": 4978.7, "ema50": 5132.52, "ema200": 5059.79}, {"date": 1770001200000, "open": 4733.4, "high": 4752.7, "low": 4650.0, "close": 4665.6, "volume": 13549, "ema9": 4808.41, "ema21": 4950.24, "ema50": 5114.21, "ema200": 5055.87}, {"date": 1770004800000, "open": 4667.0, "high": 4734.5, "low": 4622.6, "close": 4701.4, "volume": 11036, "ema9": 4787.01, "ema21": 4927.62, "ema50": 5098.02, "ema200": 5052.35}, {"date": 1770008400000, "open": 4698.0, "high": 4717.1, "low": 4515.0, "close": 4571.5, "volume": 20293, "ema9": 4743.91, "ema21": 4895.24, "ema50": 5077.37, "ema200": 5047.56}, {"date": 1770012000000, "open": 4573.0, "high": 4596.7, "low": 4423.2, "close": 4526.2, "volume": 22568, "ema9": 4700.37, "ema21": 4861.69, "ema50": 5055.76, "ema200": 5042.37}, {"date": 1770015600000, "open": 4525.8, "high": 4641.0, "low": 4504.9, "close": 4609.5, "volume": 15661, "ema9": 4682.19, "ema21": 4838.77, "ema50": 5038.26, "ema200": 5038.07}, {"date": 1770019200000, "open": 4609.5, "high": 4674.1, "low": 4579.4, "close": 4662.1, "volume": 13712, "ema9": 4678.17, "ema21": 4822.71, "ema50": 5023.51, "ema200": 5034.32}, {"date": 1770022800000, "open": 4661.5, "high": 4754.0, "low": 4623.0, "close": 4743.1, "volume": 12155, "ema9": 4691.16, "ema21": 4815.47, "ema50": 5012.51, "ema200": 5031.43}, {"date": 1770026400000, "open": 4740.0, "high": 4757.6, "low": 4678.0, "close": 4727.3, "volume": 10577, "ema9": 4698.39, "ema21": 4807.45, "ema50": 5001.33, "ema200": 5028.4}, {"date": 1770030000000, "open": 4728.4, "high": 4805.1, "low": 4726.1, "close": 4790.3, "volume": 12168, "ema9": 4716.77, "ema21": 4805.89, "ema50": 4993.05, "ema200": 5026.03}, {"date": 1770033600000, "open": 4791.2, "high": 4837.6, "low": 4767.4, "close": 4816.1, "volume": 11210, "ema9": 4736.64, "ema21": 4806.82, "ema50": 4986.11, "ema200": 5023.94}, {"date": 1770037200000, "open": 4816.0, "high": 4828.0, "low": 4692.1, "close": 4729.0, "volume": 28219, "ema9": 4735.11, "ema21": 4799.75, "ema50": 4976.03, "ema200": 5021.01}, {"date": 1770040800000, "open": 4729.6, "high": 4818.0, "low": 4703.4, "close": 4744.0, "volume": 26736, "ema9": 4736.89, "ema21": 4794.68, "ema50": 4966.93, "ema200": 5018.25}, {"date": 1770044400000, "open": 4739.5, "high": 4768.0, "low": 4638.0, "close": 4641.7, "volume": 24373, "ema9": 4717.85, "ema21": 4780.77, "ema50": 4954.18, "ema200": 5014.5}, {"date": 1770048000000, "open": 4642.9, "high": 4733.1, "low": 4617.6, "close": 4687.5, "volume": 20618, "ema9": 4711.78, "ema21": 4772.29, "ema50": 4943.72, "ema200": 5011.25}, {"date": 1770051600000, "open": 4687.5, "high": 4737.7, "low": 4678.1, "close": 4696.0, "volume": 17772, "ema9": 4708.62, "ema21": 4765.36, "ema50": 4934.0, "ema200": 5008.11}, {"date": 1770055200000, "open": 4695.9, "high": 4696.1, "low": 4639.6, "close": 4679.5, "volume": 16517, "ema9": 4702.8, "ema21": 4757.55, "ema50": 4924.02, "ema200": 5004.84}, {"date": 1770058800000, "open": 4679.5, "high": 4736.0, "low": 4653.5, "close": 4707.4, "volume": 8451, "ema9": 4703.72, "ema21": 4752.99, "ema50": 4915.53, "ema200": 5001.88}, {"date": 1770062400000, "open": 4707.4, "high": 4723.3, "low": 4671.3, "close": 4676.3, "volume": 7834, "ema9": 4698.24, "ema21": 4746.02, "ema50": 4906.15, "ema200": 4998.65}, {"date": 1770066000000, "open": 4677.9, "high": 4712.0, "low": 4667.0, "close": 4680.9, "volume": 3235, "ema9": 4694.77, "ema21": 4740.1, "ema50": 4897.31, "ema200": 4995.48}, {"date": 1770073200000, "open": 4691.0, "high": 4799.9, "low": 4690.2, "close": 4798.5, "volume": 0, "ema9": 4715.51, "ema21": 4745.41, "ema50": 4893.44, "ema200": 4993.52}, {"date": 1770076800000, "open": 4798.7, "high": 4853.7, "low": 4788.1, "close": 4802.7, "volume": 8631, "ema9": 4732.95, "ema21": 4750.62, "ema50": 4889.88, "ema200": 4991.62}, {"date": 1770080400000, "open": 4803.1, "high": 4882.0, "low": 4788.0, "close": 4862.7, "volume": 10523, "ema9": 4758.9, "ema21": 4760.81, "ema50": 4888.81, "ema200": 4990.34}, {"date": 1770084000000, "open": 4863.2, "high": 4864.0, "low": 4768.5, "close": 4806.2, "volume": 10293, "ema9": 4768.36, "ema21": 4764.93, "ema50": 4885.57, "ema200": 4988.51}, {"date": 1770087600000, "open": 4806.1, "high": 4836.1, "low": 4774.3, "close": 4831.6, "volume": 5403, "ema9": 4781.01, "ema21": 4770.99, "ema50": 4883.46, "ema200": 4986.95}, {"date": 1770091200000, "open": 4831.0, "high": 4848.4, "low": 4822.6, "close": 4832.6, "volume": 2820, "ema9": 4791.33, "ema21": 4776.59, "ema50": 4881.46, "ema200": 4985.41}, {"date": 1770094800000, "open": 4832.8, "high": 4865.5, "low": 4831.3, "close": 4846.3, "volume": 4168, "ema9": 4802.32, "ema21": 4782.93, "ema50": 4880.08, "ema200": 4984.03}, {"date": 1770098400000, "open": 4848.0, "high": 4916.0, "low": 4838.0, "close": 4903.0, "volume": 8443, "ema9": 4822.46, "ema21": 4793.85, "ema50": 4880.98, "ema200": 4983.22}, {"date": 1770102000000, "open": 4901.2, "high": 4956.0, "low": 4893.0, "close": 4940.0, "volume": 10850, "ema9": 4845.97, "ema21": 4807.13, "ema50": 4883.3, "ema200": 4982.79}, {"date": 1770105600000, "open": 4940.2, "high": 4975.5, "low": 4921.0, "close": 4935.8, "volume": 12609, "ema9": 4863.93, "ema21": 4818.83, "ema50": 4885.36, "ema200": 4982.32}, {"date": 1770109200000, "open": 4935.8, "high": 4950.0, "low": 4908.7, "close": 4939.8, "volume": 10289, "ema9": 4879.11, "ema21": 4829.83, "ema50": 4887.49, "ema200": 4981.9}, {"date": 1770112800000, "open": 4939.6, "high": 4953.0, "low": 4922.4, "close": 4924.8, "volume": 7412, "ema9": 4888.24, "ema21": 4838.46, "ema50": 4888.95, "ema200": 4981.33}, {"date": 1770116400000, "open": 4925.2, "high": 4941.9, "low": 4905.2, "close": 4938.9, "volume": 5909, "ema9": 4898.38, "ema21": 4847.59, "ema50": 4890.91, "ema200": 4980.91}, {"date": 1770120000000, "open": 4939.6, "high": 4959.5, "low": 4915.0, "close": 4938.2, "volume": 8331, "ema9": 4906.34, "ema21": 4855.83, "ema50": 4892.77, "ema200": 4980.49}, {"date": 1770123600000, "open": 4938.4, "high": 4977.7, "low": 4926.7, "close": 4958.0, "volume": 20413, "ema9": 4916.67, "ema21": 4865.12, "ema50": 4895.33, "ema200": 4980.26}, {"date": 1770127200000, "open": 4958.7, "high": 4963.1, "low": 4917.6, "close": 4939.2, "volume": 21666, "ema9": 4921.18, "ema21": 4871.85, "ema50": 4897.05, "ema200": 4979.85}, {"date": 1770130800000, "open": 4939.1, "high": 4971.2, "low": 4926.9, "close": 4957.7, "volume": 16881, "ema9": 4928.48, "ema21": 4879.66, "ema50": 4899.42, "ema200": 4979.63}, {"date": 1770134400000, "open": 4957.2, "high": 5018.1, "low": 4952.1, "close": 4978.2, "volume": 20560, "ema9": 4938.43, "ema21": 4888.62, "ema50": 4902.51, "ema200": 4979.62}, {"date": 1770138000000, "open": 4978.3, "high": 4992.7, "low": 4929.7, "close": 4951.5, "volume": 19867, "ema9": 4941.04, "ema21": 4894.33, "ema50": 4904.44, "ema200": 4979.34}, {"date": 1770141600000, "open": 4951.1, "high": 4977.3, "low": 4900.5, "close": 4930.5, "volume": 18951, "ema9": 4938.93, "ema21": 4897.62, "ema50": 4905.46, "ema200": 4978.85}, {"date": 1770145200000, "open": 4930.2, "high": 4971.9, "low": 4902.0, "close": 4949.3, "volume": 11046, "ema9": 4941.01, "ema21": 4902.32, "ema50": 4907.18, "ema200": 4978.56}, {"date": 1770148800000, "open": 4949.9, "high": 4980.0, "low": 4924.5, "close": 4967.5, "volume": 7920, "ema9": 4946.3, "ema21": 4908.24, "ema50": 4909.54, "ema200": 4978.45}, {"date": 1770152400000, "open": 4967.1, "high": 4987.5, "low": 4957.3, "close": 4970.5, "volume": 2613, "ema9": 4951.14, "ema21": 4913.9, "ema50": 4911.93, "ema200": 4978.37}, {"date": 1770159600000, "open": 4966.1, "high": 4997.8, "low": 4930.4, "close": 4968.7, "volume": 0, "ema9": 4954.66, "ema21": 4918.89, "ema50": 4914.16, "ema200": 4978.27}, {"date": 1770163200000, "open": 4969.9, "high": 5039.7, "low": 4966.9, "close": 5038.1, "volume": 7602, "ema9": 4971.34, "ema21": 4929.72, "ema50": 4919.02, "ema200": 4978.87}, {"date": 1770166800000, "open": 5038.6, "high": 5075.5, "low": 5006.4, "close": 5067.2, "volume": 12502, "ema9": 4990.52, "ema21": 4942.22, "ema50": 4924.83, "ema200": 4979.75}, {"date": 1770170400000, "open": 5067.9, "high": 5086.8, "low": 5055.1, "close": 5061.6, "volume": 6794, "ema9": 5004.73, "ema21": 4953.07, "ema50": 4930.19, "ema200": 4980.56}, {"date": 1770174000000, "open": 5060.9, "high": 5094.0, "low": 5056.2, "close": 5090.3, "volume": 4868, "ema9": 5021.85, "ema21": 4965.55, "ema50": 4936.47, "ema200": 4981.65}, {"date": 1770177600000, "open": 5090.7, "high": 5101.0, "low": 5076.3, "close": 5100.2, "volume": 3264, "ema9": 5037.52, "ema21": 4977.79, "ema50": 4942.89, "ema200": 4982.83}, {"date": 1770181200000, "open": 5100.1, "high": 5109.3, "low": 5088.5, "close": 5098.3, "volume": 5560, "ema9": 5049.67, "ema21": 4988.75, "ema50": 4948.99, "ema200": 4983.98}, {"date": 1770184800000, "open": 5099.4, "high": 5102.5, "low": 5071.0, "close": 5096.6, "volume": 7355, "ema9": 5059.06, "ema21": 4998.55, "ema50": 4954.78, "ema200": 4985.1}, {"date": 1770188400000, "open": 5098.0, "high": 5113.5, "low": 5082.5, "close": 5106.8, "volume": 7432, "ema9": 5068.61, "ema21": 5008.39, "ema50": 4960.74, "ema200": 4986.31}, {"date": 1770192000000, "open": 5106.3, "high": 5113.9, "low": 5091.1, "close": 5106.5, "volume": 6436, "ema9": 5076.19, "ema21": 5017.31, "ema50": 4966.45, "ema200": 4987.51}, {"date": 1770195600000, "open": 5105.9, "high": 5109.7, "low": 5065.0, "close": 5082.3, "volume": 8029, "ema9": 5077.41, "ema21": 5023.22, "ema50": 4971.0, "ema200": 4988.45}, {"date": 1770199200000, "open": 5083.1, "high": 5086.9, "low": 5064.7, "close": 5072.2, "volume": 6371, "ema9": 5076.37, "ema21": 5027.67, "ema50": 4974.97, "ema200": 4989.29}, {"date": 1770202800000, "open": 5070.7, "high": 5076.9, "low": 5036.0, "close": 5071.3, "volume": 6647, "ema9": 5075.35, "ema21": 5031.64, "ema50": 4978.74, "ema200": 4990.1}, {"date": 1770206400000, "open": 5070.6, "high": 5088.1, "low": 5058.6, "close": 5064.6, "volume": 5171, "ema9": 5073.2, "ema21": 5034.63, "ema50": 4982.11, "ema200": 4990.84}, {"date": 1770210000000, "open": 5064.3, "high": 5087.0, "low": 5045.0, "close": 5077.0, "volume": 10243, "ema9": 5073.96, "ema21": 5038.49, "ema50": 4985.83, "ema200": 4991.7}, {"date": 1770213600000, "open": 5077.8, "high": 5082.5, "low": 4988.4, "close": 5008.4, "volume": 27799, "ema9": 5060.85, "ema21": 5035.75, "ema50": 4986.72, "ema200": 4991.87}, {"date": 1770217200000, "open": 5007.3, "high": 5030.7, "low": 4909.0, "close": 4943.1, "volume": 33383, "ema9": 5037.3, "ema21": 5027.33, "ema50": 4985.01, "ema200": 4991.38}, {"date": 1770220800000, "open": 4943.1, "high": 4964.1, "low": 4867.7, "close": 4926.9, "volume": 25838, "ema9": 5015.22, "ema21": 5018.2, "ema50": 4982.73, "ema200": 4990.74}, {"date": 1770224400000, "open": 4926.5, "high": 4953.0, "low": 4909.6, "close": 4921.3, "volume": 17490, "ema9": 4996.44, "ema21": 5009.39, "ema50": 4980.32, "ema200": 4990.05}, {"date": 1770228000000, "open": 4919.6, "high": 4956.9, "low": 4893.9, "close": 4949.7, "volume": 15469, "ema9": 4987.09, "ema21": 5003.96, "ema50": 4979.12, "ema200": 4989.65}, {"date": 1770231600000, "open": 4949.8, "high": 4979.4, "low": 4936.7, "close": 4963.5, "volume": 9302, "ema9": 4982.37, "ema21": 5000.28, "ema50": 4978.51, "ema200": 4989.39}, {"date": 1770235200000, "open": 4963.6, "high": 4973.4, "low": 4936.0, "close": 4961.6, "volume": 6067, "ema9": 4978.22, "ema21": 4996.77, "ema50": 4977.84, "ema200": 4989.11}, {"date": 1770238800000, "open": 4960.9, "high": 4994.1, "low": 4960.0, "close": 4986.4, "volume": 1836, "ema9": 4979.85, "ema21": 4995.82, "ema50": 4978.18, "ema200": 4989.08}, {"date": 1770246000000, "open": 4986.6, "high": 5045.0, "low": 4986.6, "close": 5033.4, "volume": 0, "ema9": 4990.56, "ema21": 4999.24, "ema50": 4980.34, "ema200": 4989.53}, {"date": 1770249600000, "open": 5033.2, "high": 5041.9, "low": 5017.6, "close": 5028.1, "volume": 4288, "ema9": 4998.07, "ema21": 5001.86, "ema50": 4982.22, "ema200": 4989.91}, {"date": 1770253200000, "open": 5028.7, "high": 5033.7, "low": 4957.0, "close": 4978.3, "volume": 11866, "ema9": 4994.12, "ema21": 4999.72, "ema50": 4982.06, "ema200": 4989.79}, {"date": 1770256800000, "open": 4979.2, "high": 4982.1, "low": 4822.6, "close": 4831.0, "volume": 22912, "ema9": 4961.49, "ema21": 4984.38, "ema50": 4976.14, "ema200": 4988.21}, {"date": 1770260400000, "open": 4830.4, "high": 4907.1, "low": 4805.0, "close": 4898.5, "volume": 12491, "ema9": 4948.89, "ema21": 4976.58, "ema50": 4973.09, "ema200": 4987.32}, {"date": 1770264000000, "open": 4898.4, "high": 4910.8, "low": 4880.8, "close": 4888.5, "volume": 3893, "ema9": 4936.82, "ema21": 4968.57, "ema50": 4969.78, "ema200": 4986.34}, {"date": 1770267600000, "open": 4881.7, "high": 4923.7, "low": 4842.0, "close": 4911.8, "volume": 7408, "ema9": 4931.81, "ema21": 4963.41, "ema50": 4967.5, "ema200": 4985.6}, {"date": 1770271200000, "open": 4914.1, "high": 4951.9, "low": 4893.0, "close": 4938.8, "volume": 5889, "ema9": 4933.21, "ema21": 4961.17, "ema50": 4966.38, "ema200": 4985.13}, {"date": 1770274800000, "open": 4937.2, "high": 4960.2, "low": 4914.7, "close": 4934.3, "volume": 6507, "ema9": 4933.43, "ema21": 4958.73, "ema50": 4965.12, "ema200": 4984.62}, {"date": 1770278400000, "open": 4934.1, "high": 4962.0, "low": 4921.4, "close": 4934.0, "volume": 5814, "ema9": 4933.54, "ema21": 4956.48, "ema50": 4963.9, "ema200": 4984.12}, {"date": 1770282000000, "open": 4934.4, "high": 4937.1, "low": 4871.1, "close": 4876.9, "volume": 9116, "ema9": 4922.21, "ema21": 4949.25, "ema50": 4960.49, "ema200": 4983.05}, {"date": 1770285600000, "open": 4875.9, "high": 4907.6, "low": 4868.0, "close": 4897.9, "volume": 4913, "ema9": 4917.35, "ema21": 4944.58, "ema50": 4958.03, "ema200": 4982.21}, {"date": 1770289200000, "open": 4896.8, "high": 4915.5, "low": 4885.6, "close": 4889.1, "volume": 4140, "ema9": 4911.7, "ema21": 4939.53, "ema50": 4955.33, "ema200": 4981.28}, {"date": 1770292800000, "open": 4889.3, "high": 4899.9, "low": 4831.0, "close": 4876.2, "volume": 12916, "ema9": 4904.6, "ema21": 4933.78, "ema50": 4952.23, "ema200": 4980.23}, {"date": 1770296400000, "open": 4876.1, "high": 4893.1, "low": 4822.0, "close": 4858.2, "volume": 14918, "ema9": 4895.32, "ema21": 4926.91, "ema50": 4948.54, "ema200": 4979.02}, {"date": 1770300000000, "open": 4858.0, "high": 4891.1, "low": 4827.2, "close": 4867.8, "volume": 21283, "ema9": 4889.82, "ema21": 4921.53, "ema50": 4945.37, "ema200": 4977.91}, {"date": 1770303600000, "open": 4866.5, "high": 4888.0, "low": 4820.8, "close": 4838.6, "volume": 20830, "ema9": 4879.57, "ema21": 4913.99, "ema50": 4941.19, "ema200": 4976.53}, {"date": 1770307200000, "open": 4837.8, "high": 4930.0, "low": 4833.5, "close": 4912.0, "volume": 16183, "ema9": 4886.06, "ema21": 4913.81, "ema50": 4940.04, "ema200": 4975.89}, {"date": 1770310800000, "open": 4910.9, "high": 4913.3, "low": 4881.5, "close": 4891.5, "volume": 7495, "ema9": 4887.15, "ema21": 4911.78, "ema50": 4938.14, "ema200": 4975.05}, {"date": 1770314400000, "open": 4891.4, "high": 4898.4, "low": 4872.8, "close": 4880.4, "volume": 8473, "ema9": 4885.8, "ema21": 4908.93, "ema50": 4935.87, "ema200": 4974.1}, {"date": 1770318000000, "open": 4881.2, "high": 4889.0, "low": 4847.0, "close": 4852.5, "volume": 5456, "ema9": 4879.14, "ema21": 4903.8, "ema50": 4932.6, "ema200": 4972.89}, {"date": 1770321600000, "open": 4853.0, "high": 4866.2, "low": 4814.6, "close": 4833.6, "volume": 8194, "ema9": 4870.03, "ema21": 4897.42, "ema50": 4928.72, "ema200": 4971.51}, {"date": 1770325200000, "open": 4833.2, "high": 4848.5, "low": 4779.6, "close": 4798.1, "volume": 8870, "ema9": 4855.64, "ema21": 4888.39, "ema50": 4923.6, "ema200": 4969.78}, {"date": 1770332400000, "open": 4800.0, "high": 4815.9, "low": 4721.2, "close": 4722.0, "volume": 0, "ema9": 4828.92, "ema21": 4873.26, "ema50": 4915.69, "ema200": 4967.32}, {"date": 1770336000000, "open": 4722.0, "high": 4781.7, "low": 4670.0, "close": 4779.9, "volume": 17110, "ema9": 4819.11, "ema21": 4864.78, "ema50": 4910.37, "ema200": 4965.45}, {"date": 1770339600000, "open": 4779.1, "high": 4803.4, "low": 4710.0, "close": 4792.1, "volume": 11834, "ema9": 4813.71, "ema21": 4858.17, "ema50": 4905.73, "ema200": 4963.73}, {"date": 1770343200000, "open": 4792.7, "high": 4863.5, "low": 4777.8, "close": 4833.5, "volume": 10104, "ema9": 4817.67, "ema21": 4855.93, "ema50": 4902.9, "ema200": 4962.43}, {"date": 1770346800000, "open": 4832.5, "high": 4856.4, "low": 4816.7, "close": 4841.1, "volume": 4063, "ema9": 4822.35, "ema21": 4854.58, "ema50": 4900.47, "ema200": 4961.22}, {"date": 1770350400000, "open": 4842.0, "high": 4848.9, "low": 4823.9, "close": 4831.9, "volume": 1665, "ema9": 4824.26, "ema21": 4852.52, "ema50": 4897.78, "ema200": 4959.94}, {"date": 1770354000000, "open": 4830.4, "high": 4916.2, "low": 4824.5, "close": 4915.3, "volume": 7235, "ema9": 4842.47, "ema21": 4858.22, "ema50": 4898.47, "ema200": 4959.49}, {"date": 1770357600000, "open": 4916.3, "high": 4921.6, "low": 4841.0, "close": 4865.6, "volume": 7624, "ema9": 4847.1, "ema21": 4858.89, "ema50": 4897.18, "ema200": 4958.56}, {"date": 1770361200000, "open": 4865.0, "high": 4881.9, "low": 4856.8, "close": 4862.3, "volume": 4156, "ema9": 4850.14, "ema21": 4859.2, "ema50": 4895.81, "ema200": 4957.6}, {"date": 1770364800000, "open": 4861.6, "high": 4904.5, "low": 4849.5, "close": 4884.8, "volume": 5998, "ema9": 4857.07, "ema21": 4861.53, "ema50": 4895.38, "ema200": 4956.88}, {"date": 1770368400000, "open": 4884.1, "high": 4896.5, "low": 4862.2, "close": 4889.5, "volume": 4583, "ema9": 4863.56, "ema21": 4864.07, "ema50": 4895.15, "ema200": 4956.21}, {"date": 1770372000000, "open": 4888.0, "high": 4901.7, "low": 4872.6, "close": 4899.9, "volume": 3696, "ema9": 4870.82, "ema21": 4867.33, "ema50": 4895.34, "ema200": 4955.65}, {"date": 1770375600000, "open": 4899.7, "high": 4918.7, "low": 4885.6, "close": 4909.1, "volume": 4559, "ema9": 4878.48, "ema21": 4871.13, "ema50": 4895.88, "ema200": 4955.18}, {"date": 1770379200000, "open": 4910.1, "high": 4926.0, "low": 4892.0, "close": 4921.7, "volume": 7041, "ema9": 4887.12, "ema21": 4875.73, "ema50": 4896.89, "ema200": 4954.85}, {"date": 1770382800000, "open": 4922.0, "high": 4961.0, "low": 4918.2, "close": 4951.0, "volume": 11464, "ema9": 4899.9, "ema21": 4882.57, "ema50": 4899.01, "ema200": 4954.81}, {"date": 1770386400000, "open": 4951.7, "high": 4955.0, "low": 4947.8, "close": 4950.5, "volume": 412, "ema9": 4910.02, "ema21": 4888.74, "ema50": 4901.03, "ema200": 4954.77}];
+
+        // Crear root
+        am5.ready(function() {
+
+            // Crear root element
+            var root = am5.Root.new("chartdiv");
+
+            // Tema oscuro
+            root.setThemes([am5themes_Dark.new(root)]);
+
+            // Crear stock chart
+            var stockChart = root.container.children.push(
+                am5stock.StockChart.new(root, {
+                    paddingRight: 0
+                })
+            );
+
+            // Crear panel principal
+            var mainPanel = stockChart.panels.push(
+                am5stock.StockPanel.new(root, {
+                    panelControls: am5stock.PanelControls.new(root, {})
+                })
+            );
+
+            // Crear eje Y (valores)
+            var valueAxis = mainPanel.yAxes.push(
+                am5xy.ValueAxis.new(root, {
+                    renderer: am5xy.AxisRendererY.new(root, {
+                        pan: "zoom"
+                    }),
+                    extraMin: 0.1,
+                    tooltip: am5.Tooltip.new(root, {}),
+                    numberFormat: "#,###.00",
+                    extraTooltipPrecision: 2
+                })
+            );
+
+            // Crear eje X (fechas)
+            var dateAxis = mainPanel.xAxes.push(
+                am5xy.GaplessDateAxis.new(root, {
+                    baseInterval: {
+                        timeUnit: "minute",
+                        count: 60
+                    },
+                    renderer: am5xy.AxisRendererX.new(root, {
+                        pan: "zoom",
+                        minorGridEnabled: true
+                    }),
+                    tooltip: am5.Tooltip.new(root, {})
+                })
+            );
+
+            // Serie de velas
+            var valueSeries = mainPanel.series.push(
+                am5xy.CandlestickSeries.new(root, {
+                    name: "XAUUSD",
+                    clustered: false,
+                    valueXField: "date",
+                    valueYField: "close",
+                    highValueYField: "high",
+                    lowValueYField: "low",
+                    openValueYField: "open",
+                    calculateAggregates: true,
+                    xAxis: dateAxis,
+                    yAxis: valueAxis,
+                    legendValueText: "O: [bold]{openValueY}[/] H: [bold]{highValueY}[/] L: [bold]{lowValueY}[/] C: [bold]{valueY}[/]"
+                })
+            );
+
+            // Colores de velas
+            valueSeries.columns.template.setAll({
+                strokeWidth: 1
+            });
+
+            // ========== SERIES DE EMAs ==========
+
+            // EMA 9 - Amarillo
+            var ema9Series = mainPanel.series.push(
+                am5xy.LineSeries.new(root, {
+                    name: "EMA 9",
+                    valueXField: "date",
+                    valueYField: "ema9",
+                    xAxis: dateAxis,
+                    yAxis: valueAxis,
+                    stroke: am5.color(0xfbbf24),
+                    tooltip: am5.Tooltip.new(root, {
+                        labelText: "EMA9: {valueY}"
+                    })
+                })
+            );
+            ema9Series.strokes.template.setAll({
+                strokeWidth: 1.5
+            });
+
+            // EMA 21 - Cyan
+            var ema21Series = mainPanel.series.push(
+                am5xy.LineSeries.new(root, {
+                    name: "EMA 21",
+                    valueXField: "date",
+                    valueYField: "ema21",
+                    xAxis: dateAxis,
+                    yAxis: valueAxis,
+                    stroke: am5.color(0x06b6d4),
+                    tooltip: am5.Tooltip.new(root, {
+                        labelText: "EMA21: {valueY}"
+                    })
+                })
+            );
+            ema21Series.strokes.template.setAll({
+                strokeWidth: 1.5
+            });
+
+            // EMA 50 - Naranja
+            var ema50Series = mainPanel.series.push(
+                am5xy.LineSeries.new(root, {
+                    name: "EMA 50",
+                    valueXField: "date",
+                    valueYField: "ema50",
+                    xAxis: dateAxis,
+                    yAxis: valueAxis,
+                    stroke: am5.color(0xf97316),
+                    tooltip: am5.Tooltip.new(root, {
+                        labelText: "EMA50: {valueY}"
+                    })
+                })
+            );
+            ema50Series.strokes.template.setAll({
+                strokeWidth: 2
+            });
+
+            // EMA 200 - Morado
+            var ema200Series = mainPanel.series.push(
+                am5xy.LineSeries.new(root, {
+                    name: "EMA 200",
+                    valueXField: "date",
+                    valueYField: "ema200",
+                    xAxis: dateAxis,
+                    yAxis: valueAxis,
+                    stroke: am5.color(0xa855f7),
+                    tooltip: am5.Tooltip.new(root, {
+                        labelText: "EMA200: {valueY}"
+                    })
+                })
+            );
+            ema200Series.strokes.template.setAll({
+                strokeWidth: 2.5
+            });
+
+            valueSeries.columns.template.adapters.add("fill", function(fill, target) {
+                var dataItem = target.dataItem;
+                if (dataItem) {
+                    if (dataItem.get("valueY") >= dataItem.get("openValueY")) {
+                        return am5.color(0x22c55e);
+                    } else {
+                        return am5.color(0xef4444);
+                    }
+                }
+                return fill;
+            });
+
+            valueSeries.columns.template.adapters.add("stroke", function(stroke, target) {
+                var dataItem = target.dataItem;
+                if (dataItem) {
+                    if (dataItem.get("valueY") >= dataItem.get("openValueY")) {
+                        return am5.color(0x22c55e);
+                    } else {
+                        return am5.color(0xef4444);
+                    }
+                }
+                return stroke;
+            });
+
+            // Cursor
+            mainPanel.set("cursor", am5xy.XYCursor.new(root, {
+                yAxis: valueAxis,
+                xAxis: dateAxis,
+                snapToSeries: [valueSeries],
+                snapToSeriesBy: "y!"
+            }));
+
+            // Scrollbar
+            var scrollbar = mainPanel.set("scrollbarX", am5xy.XYChartScrollbar.new(root, {
+                orientation: "horizontal",
+                height: 50
+            }));
+
+            stockChart.toolsContainer.children.push(scrollbar);
+
+            var sbDateAxis = scrollbar.chart.xAxes.push(
+                am5xy.GaplessDateAxis.new(root, {
+                    baseInterval: {
+                        timeUnit: "minute",
+                        count: 60
+                    },
+                    renderer: am5xy.AxisRendererX.new(root, {
+                        minorGridEnabled: true
+                    })
+                })
+            );
+
+            var sbValueAxis = scrollbar.chart.yAxes.push(
+                am5xy.ValueAxis.new(root, {
+                    renderer: am5xy.AxisRendererY.new(root, {})
+                })
+            );
+
+            var sbSeries = scrollbar.chart.series.push(
+                am5xy.LineSeries.new(root, {
+                    valueYField: "close",
+                    valueXField: "date",
+                    xAxis: sbDateAxis,
+                    yAxis: sbValueAxis
+                })
+            );
+
+            sbSeries.fills.template.setAll({
+                visible: true,
+                fillOpacity: 0.3
+            });
+
+            // Funcion para crear lineas horizontales
+            function createHorizontalLine(value, color, label, id) {
+                var range = valueAxis.createAxisRange(
+                    valueAxis.makeDataItem({
+                        value: value,
+                        endValue: value
+                    })
+                );
+
+                range.get("grid").setAll({
+                    stroke: am5.color(color),
+                    strokeOpacity: 0.8,
+                    strokeWidth: 2,
+                    strokeDasharray: [5, 3]
+                });
+
+                range.get("label").setAll({
+                    text: label + " (" + value.toLocaleString() + ")",
+                    fill: am5.color(color),
+                    background: am5.Rectangle.new(root, {
+                        fill: am5.color(0x1e293b),
+                        fillOpacity: 0.9
+                    }),
+                    fontSize: 11,
+                    paddingTop: 2,
+                    paddingBottom: 2,
+                    paddingLeft: 6,
+                    paddingRight: 6,
+                    location: 1
+                });
+            }
+
+            // Funcion para crear zonas de entrada
+            function createEntryZone(minValue, maxValue, fillColor, borderColor, label) {
+                var range = valueAxis.createAxisRange(
+                    valueAxis.makeDataItem({
+                        value: minValue,
+                        endValue: maxValue
+                    })
+                );
+
+                range.get("axisFill").setAll({
+                    fill: am5.color(borderColor),
+                    fillOpacity: 0.15,
+                    visible: true
+                });
+
+                range.get("label").setAll({
+                    text: label,
+                    fill: am5.color(borderColor),
+                    fontSize: 11,
+                    fontWeight: "500",
+                    background: am5.Rectangle.new(root, {
+                        fill: am5.color(0x1e293b),
+                        fillOpacity: 0.9
+                    }),
+                    paddingTop: 2,
+                    paddingBottom: 2,
+                    paddingLeft: 6,
+                    paddingRight: 6,
+                    location: 0
+                });
+            }
+
+            // Crear lineas de resistencia (verdes)
+            
+        createHorizontalLine(5000, "#22c55e", "Nivel redondo", "resistance_0");
+        
+
+            // Crear lineas de soporte (rojas)
+            
+        createHorizontalLine(4905.39, "#ef4444", "EMA_9 diaria", "support_0");
+        
+        createHorizontalLine(4812.08, "#ef4444", "EMA_21 diaria", "support_1");
+        
+        createHorizontalLine(4588.15, "#ef4444", "EMA_50 diaria", "support_2");
+        
+        createHorizontalLine(4217.59, "#ef4444", "EMA_200 diaria", "support_3");
+        
+
+            // Crear zonas de entrada y niveles SL/TP
+            
+        createEntryZone(4895.58, 4915.2, "rgba(34, 197, 94, 0.15)", "#22c55e", "LONG - Entrada en soporte");
+        
+        createHorizontalLine(4523.69, "#dc2626", "SL: Debajo del soporte - invalida setup", "sl_scenario_a");
+        
+        createHorizontalLine(5287.1, "#0ea5e9", "TP1: Primera resistencia", "tp_scenario_a_0");
+        
+        createHorizontalLine(5668.8, "#0ea5e9", "TP2: Extension del movimiento", "tp_scenario_a_1");
+        
+
+            // Cargar datos en todas las series
+            valueSeries.data.setAll(ohlcData);
+            ema9Series.data.setAll(ohlcData);
+            ema21Series.data.setAll(ohlcData);
+            ema50Series.data.setAll(ohlcData);
+            ema200Series.data.setAll(ohlcData);
+            sbSeries.data.setAll(ohlcData);
+
+            // Animacion inicial
+            valueSeries.appear(1000);
+            mainPanel.appear(1000, 100);
+
+        }); // end am5.ready()
+    </script>
+</body>
+</html>

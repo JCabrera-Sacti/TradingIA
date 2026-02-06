@@ -1,0 +1,363 @@
+{
+  "signal_id": "2026-02-06_001",
+  "timestamp": "2026-02-06T00:25:00-06:00",
+  "instrument": "NQ=F",
+  "instrument_name": "Nasdaq 100 Futures",
+  "session": "post-market",
+
+  "decision": {
+    "action": "NO_TRADE",
+    "direction": null,
+    "confidence": 0.65,
+    "summary": "RSI en sobreventa pero tendencia bajista muy fuerte. VIX elevado indica ambiente risk-off. Esperar confirmacion de reversion o rebote para short."
+  },
+
+  "market_data": {
+    "price": 24528.25,
+    "price_change_pct": -0.573,
+    "high": 24650.00,
+    "low": 24450.00,
+    "volume_ratio": 0.15
+  },
+
+  "macro_analyst": {
+    "environment": "RISK-OFF",
+    "environment_description": "Ambiente cauteloso. No es momento de posiciones agresivas.",
+    "correlations": {
+      "VIX": {
+        "value": 21.77,
+        "change_pct": 16.79,
+        "interpretation": "ELEVADO - Miedo en el mercado, volatilidad alta"
+      },
+      "SP500": {
+        "value": 6798.4,
+        "change_pct": -1.23,
+        "interpretation": "Correlacion bajista confirmada con NQ"
+      },
+      "US10Y": {
+        "value": 4.21,
+        "change_pct": -1.52,
+        "interpretation": "Yields bajando = flight to safety, dinero busca refugio"
+      },
+      "DXY": {
+        "value": 97.82,
+        "change_pct": 0.00,
+        "interpretation": "Dolar estable, sin presion adicional"
+      }
+    },
+    "macro_bias": "BAJISTA",
+    "macro_reasoning": "VIX subiendo fuerte (+16.8%) indica incertidumbre creciente. Bonos subiendo (yields bajando) confirma flight to safety. S&P500 cayendo -1.23% muestra debilidad generalizada en renta variable. El ambiente macro NO favorece posiciones largas en este momento."
+  },
+
+  "technical_analyst": {
+    "overall_bias": "FUERTEMENTE_BAJISTA",
+    "structure": "Lower highs + lower lows en todos los timeframes. Precio operando por debajo de TODAS las EMAs (9, 21, 50, 200).",
+    "structure_description": "Tendencia bajista clara y establecida. El precio ha perdido todos los soportes dinamicos (EMAs) y opera en territorio de sobreventa.",
+
+    "timeframes": {
+      "1D": {
+        "description": "Contexto diario",
+        "bias": "BAJISTA",
+        "price": 24509.75,
+        "change_pct": -0.573,
+        "rsi": {"value": 29.7, "zone": "sobreventa", "interpretation": "Sobreventa extrema, historicamente zona de rebotes tecnicos"},
+        "macd": {"histogram": -136.31, "trend": "decreciente", "interpretation": "Momentum bajista fuerte, sin senales de reversion"},
+        "adx": {"value": null, "interpretation": "Sin datos"},
+        "vwap": {"value": 24454.42, "price_position": "arriba", "interpretation": "Precio ligeramente arriba del VWAP diario"},
+        "atr": {"value": 549.71, "suggested_sl": 824.57},
+        "volume": {"level": "bajo", "ratio": 0.15},
+        "emas": {
+          "ema_9": {"value": 25234.57, "distance_pct": -2.87},
+          "ema_21": {"value": 25506.13, "distance_pct": -3.91},
+          "ema_50": {"value": 25666.92, "distance_pct": -4.51},
+          "ema_200": {"value": 25778.64, "distance_pct": -4.92}
+        },
+        "signals": {"ema_cross": "bearish", "macd_cross": "neutral", "rsi_signal": "oversold"}
+      },
+      "1H": {
+        "description": "Tendencia intradia",
+        "bias": "BAJISTA",
+        "price": 24528.25,
+        "change_pct": -0.079,
+        "rsi": {"value": 39.4, "zone": "debil", "interpretation": "RSI debil pero no en sobreventa, espacio para mas caida"},
+        "macd": {"histogram": 12.47, "trend": "creciente", "interpretation": "Histograma volviendose positivo, momentum bajista perdiendo fuerza"},
+        "adx": {"value": 62.8, "interpretation": "Tendencia MUY FUERTE - la tendencia bajista tiene mucha fuerza"},
+        "vwap": {"value": 24548.21, "price_position": "abajo", "interpretation": "Precio debajo del VWAP, presion vendedora"},
+        "atr": {"value": 168.43, "suggested_sl": 252.64},
+        "volume": {"level": "bajo", "ratio": 0.05},
+        "emas": {
+          "ema_9": {"value": 24546.43, "distance_pct": -0.07},
+          "ema_21": {"value": 24660.70, "distance_pct": -0.54},
+          "ema_50": {"value": 24920.21, "distance_pct": -1.57},
+          "ema_200": {"value": 25438.86, "distance_pct": -3.58}
+        },
+        "signals": {"ema_cross": "bearish", "macd_cross": "neutral", "rsi_signal": "neutral"}
+      },
+      "15m": {
+        "description": "Confirmacion",
+        "bias": "BAJISTA",
+        "price": 24528.25,
+        "change_pct": 0.001,
+        "rsi": {"value": 49.0, "zone": "neutral", "interpretation": "RSI neutral, sin sesgo claro"},
+        "macd": {"histogram": 6.97, "trend": "decreciente", "interpretation": "Histograma positivo pero perdiendo fuerza"},
+        "adx": {"value": 27.1, "interpretation": "Tendencia FUERTE presente"},
+        "vwap": {"value": 24548.03, "price_position": "abajo", "interpretation": "Precio debajo del VWAP"},
+        "atr": {"value": 44.39, "suggested_sl": 66.59},
+        "volume": {"level": "bajo", "ratio": 0.00},
+        "emas": {
+          "ema_9": {"value": 24542.15, "distance_pct": -0.06},
+          "ema_21": {"value": 24531.04, "distance_pct": -0.01},
+          "ema_50": {"value": 24583.78, "distance_pct": -0.23},
+          "ema_200": {"value": 24931.69, "distance_pct": -1.62}
+        },
+        "signals": {"ema_cross": "bullish", "macd_cross": "neutral", "rsi_signal": "neutral"}
+      },
+      "5m": {
+        "description": "Entrada/salida",
+        "bias": "BAJISTA",
+        "price": 24528.25,
+        "change_pct": 0.001,
+        "rsi": {"value": 44.1, "zone": "neutral", "interpretation": "RSI neutral, sin sobreventa en TF corto"},
+        "macd": {"histogram": -8.62, "trend": "creciente", "interpretation": "Histograma negativo pero mejorando"},
+        "adx": {"value": 55.6, "interpretation": "Tendencia MUY FUERTE"},
+        "vwap": {"value": 24546.93, "price_position": "abajo", "interpretation": "Precio debajo del VWAP"},
+        "atr": {"value": 22.55, "suggested_sl": 33.83},
+        "volume": {"level": "bajo", "ratio": 0.00},
+        "emas": {
+          "ema_9": {"value": 24541.50, "distance_pct": -0.05},
+          "ema_21": {"value": 24547.33, "distance_pct": -0.08},
+          "ema_50": {"value": 24532.80, "distance_pct": -0.02},
+          "ema_200": {"value": 24632.58, "distance_pct": -0.42}
+        },
+        "signals": {"ema_cross": "bearish", "macd_cross": "neutral", "rsi_signal": "neutral"}
+      }
+    },
+
+    "key_levels": {
+      "resistances": [
+        {"level": 24546, "type": "dinamico", "description": "EMA9 1H + VWAP - Primera resistencia inmediata"},
+        {"level": 24660, "type": "dinamico", "description": "EMA21 1H - Resistencia importante"},
+        {"level": 24920, "type": "dinamico", "description": "EMA50 1H - Resistencia fuerte"},
+        {"level": 25000, "type": "psicologico", "description": "Nivel redondo psicologico"}
+      ],
+      "supports": [
+        {"level": 24450, "type": "tecnico", "description": "Minimo reciente / Low del dia"},
+        {"level": 24300, "type": "psicologico", "description": "Nivel psicologico"},
+        {"level": 24000, "type": "psicologico", "description": "Nivel redondo mayor"}
+      ]
+    },
+
+    "divergences": {
+      "detected": true,
+      "type": "potencial_alcista",
+      "description": "Precio hace nuevos minimos pero MACD en TFs cortos muestra histograma creciente. RSI no confirma nuevos minimos. Posible divergencia alcista en formacion."
+    },
+
+    "technical_summary": "Tendencia bajista dominante con ADX muy alto (55-62). Sin embargo, RSI en sobreventa extrema (29.7 diario) y divergencias en MACD sugieren que el momentum bajista esta perdiendo fuerza. EMA cross bullish en 15m es la primera senal de posible reversion a corto plazo."
+  },
+
+  "risk_manager": {
+    "current_risk_assessment": "ALTO",
+    "risk_factors": [
+      "VIX elevado (+16.8%) indica alta volatilidad",
+      "ADX muy alto (55-62) significa movimientos fuertes",
+      "RSI en sobreventa puede causar short squeeze violento",
+      "Bajo volumen puede amplificar movimientos"
+    ],
+
+    "position_sizing": {
+      "max_risk_per_trade_pct": 1.0,
+      "max_daily_loss_pct": 3.0,
+      "max_trades_per_day": 5,
+      "recommended_position_size": "REDUCIDO - 0.5% dado el alto riesgo actual"
+    },
+
+    "atr_analysis": {
+      "atr_5m": 22.55,
+      "atr_15m": 44.39,
+      "atr_1h": 168.43,
+      "atr_1d": 549.71,
+      "volatility_assessment": "ALTA - ATR diario de 549 pts es significativo"
+    },
+
+    "suggested_parameters": {
+      "stop_loss_method": "ATR-based",
+      "stop_loss_multiplier": 1.5,
+      "stop_loss_5m_pts": 34,
+      "stop_loss_1h_pts": 253,
+      "take_profit_min_rr": 1.5,
+      "trailing_stop_activation": "1R de profit"
+    }
+  },
+
+  "trade_reasoning": {
+    "why_not_long": {
+      "summary": "A pesar de RSI en sobreventa, NO es momento de comprar",
+      "reasons": [
+        "Tendencia bajista muy fuerte (ADX 55-62) - 'Never catch a falling knife'",
+        "Precio debajo de TODAS las EMAs en todos los timeframes",
+        "VIX elevado indica que el mercado espera mas volatilidad/caidas",
+        "Macro en modo RISK-OFF - dinero saliendo de renta variable",
+        "No hay confirmacion de reversion - solo sobreventa no es suficiente",
+        "Bajo volumen sugiere falta de interes comprador"
+      ],
+      "what_would_change_mind": [
+        "RSI 1H cruzando arriba de 50",
+        "Precio cerrando arriba de EMA9 en 1H ($24,546)",
+        "MACD cruzando arriba de su senal en 1H",
+        "VIX bajando de 20",
+        "Volumen aumentando en velas alcistas"
+      ]
+    },
+
+    "why_not_short": {
+      "summary": "A pesar de tendencia bajista, NO es momento de vender",
+      "reasons": [
+        "RSI en 29.7 es sobreventa EXTREMA - alto riesgo de short squeeze",
+        "El precio ya cayo significativamente (-2.9% a -4.9% vs EMAs)",
+        "MACD en TFs cortos muestra momentum bajista perdiendo fuerza",
+        "Posible divergencia alcista en formacion",
+        "Entrar short aqui tiene mal risk/reward - el movimiento ya ocurrio"
+      ],
+      "what_would_change_mind": [
+        "Precio rebotando a zona $24,546-$24,600 (VWAP/EMA9)",
+        "Rechazo confirmado con vela bajista en esa zona",
+        "RSI subiendo a 45-50 y luego girando a la baja",
+        "Volumen aumentando en el rechazo"
+      ]
+    }
+  },
+
+  "scenarios": {
+    "scenario_a": {
+      "name": "LONG - Reversion confirmada",
+      "probability": "35%",
+      "trigger_conditions": [
+        "RSI 1H cruza arriba de 50",
+        "Precio cierra arriba de EMA9 1H ($24,546)",
+        "MACD 1H cruza arriba de su linea de senal",
+        "Vela de confirmacion alcista (no solo mecha)"
+      ],
+      "entry": {
+        "type": "limit",
+        "zone_min": 24550,
+        "zone_max": 24580,
+        "ideal_entry": 24560
+      },
+      "stop_loss": {
+        "price": 24450,
+        "distance_pts": 110,
+        "reason": "Debajo del minimo reciente"
+      },
+      "take_profits": [
+        {"level": 1, "price": 24660, "distance_pts": 100, "rr": "1:0.9", "reason": "EMA21 1H"},
+        {"level": 2, "price": 24750, "distance_pts": 190, "rr": "1:1.7", "reason": "Zona de consolidacion previa"},
+        {"level": 3, "price": 24920, "distance_pts": 360, "rr": "1:3.3", "reason": "EMA50 1H"}
+      ],
+      "position_management": "Mover SL a breakeven al alcanzar TP1. Cerrar 50% en TP1, 30% en TP2, 20% en TP3."
+    },
+
+    "scenario_b": {
+      "name": "SHORT - Rebote fallido",
+      "probability": "45%",
+      "trigger_conditions": [
+        "Precio rebota a zona $24,546-$24,600",
+        "RSI 1H sube pero NO supera 50",
+        "Vela de rechazo bajista (pin bar, engulfing) en zona de resistencia",
+        "MACD no confirma el rebote"
+      ],
+      "entry": {
+        "type": "limit",
+        "zone_min": 24550,
+        "zone_max": 24600,
+        "ideal_entry": 24580
+      },
+      "stop_loss": {
+        "price": 24660,
+        "distance_pts": 80,
+        "reason": "Arriba de EMA21 1H"
+      },
+      "take_profits": [
+        {"level": 1, "price": 24450, "distance_pts": 130, "rr": "1:1.6", "reason": "Minimo reciente"},
+        {"level": 2, "price": 24300, "distance_pts": 280, "rr": "1:3.5", "reason": "Nivel psicologico"},
+        {"level": 3, "price": 24000, "distance_pts": 580, "rr": "1:7.3", "reason": "Nivel redondo mayor"}
+      ],
+      "position_management": "Mover SL a breakeven al alcanzar TP1. Cerrar 50% en TP1, 30% en TP2, trail 20% restante."
+    },
+
+    "scenario_c": {
+      "name": "BREAKOUT - Continuacion bajista",
+      "probability": "20%",
+      "trigger_conditions": [
+        "Precio rompe $24,400 con volumen",
+        "Sin rebote previo significativo",
+        "VIX sigue subiendo"
+      ],
+      "entry": {
+        "type": "stop",
+        "zone_min": 24380,
+        "zone_max": 24400,
+        "ideal_entry": 24390
+      },
+      "stop_loss": {
+        "price": 24500,
+        "distance_pts": 110,
+        "reason": "Arriba del nivel roto"
+      },
+      "take_profits": [
+        {"level": 1, "price": 24300, "distance_pts": 90, "rr": "1:0.8", "reason": "Nivel psicologico"},
+        {"level": 2, "price": 24000, "distance_pts": 390, "rr": "1:3.5", "reason": "Nivel redondo"}
+      ],
+      "position_management": "Trade agresivo, usar trailing stop de 50 pts despues de TP1."
+    }
+  },
+
+  "alerts": [
+    {
+      "condition": "RSI 1H > 50",
+      "current_value": 39.4,
+      "target_value": 50,
+      "interpretation": "Senal de reversion alcista - considerar Escenario A",
+      "priority": "ALTA"
+    },
+    {
+      "condition": "Precio > $24,600",
+      "current_value": 24528.25,
+      "target_value": 24600,
+      "interpretation": "Posible short squeeze en curso - NO entrar short",
+      "priority": "ALTA"
+    },
+    {
+      "condition": "Precio < $24,400",
+      "current_value": 24528.25,
+      "target_value": 24400,
+      "interpretation": "Continuacion bajista confirmada - Escenario C",
+      "priority": "ALTA"
+    },
+    {
+      "condition": "VIX < 20",
+      "current_value": 21.77,
+      "target_value": 20,
+      "interpretation": "Ambiente de mercado mejora - mas favorable para longs",
+      "priority": "MEDIA"
+    },
+    {
+      "condition": "Precio toca $24,546-$24,600",
+      "current_value": 24528.25,
+      "target_value": 24570,
+      "interpretation": "Zona de decision - observar reaccion para Escenario A o B",
+      "priority": "ALTA"
+    }
+  ],
+
+  "metadata": {
+    "analyst": "Claude Code (SACTI Trading AI)",
+    "model": "claude-opus-4-5-20251101",
+    "analysis_type": "multi-agent",
+    "agents_used": ["technical_analyst", "macro_analyst", "risk_manager", "trader"],
+    "valid_until": "2026-02-06T09:30:00-05:00",
+    "next_review": "2026-02-06T08:00:00-06:00",
+    "status": "active",
+    "version": "2.0"
+  }
+}

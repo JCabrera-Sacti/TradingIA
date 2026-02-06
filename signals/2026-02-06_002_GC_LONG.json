@@ -1,0 +1,375 @@
+{
+  "signal_id": "2026-02-06_002",
+  "timestamp": "2026-02-06T00:50:00-06:00",
+  "instrument": "GC=F",
+  "instrument_name": "Gold Futures (XAUUSD)",
+  "session": "post-market",
+
+  "decision": {
+    "action": "LONG",
+    "direction": "BUY",
+    "confidence": 0.72,
+    "summary": "Tendencia primaria alcista con pullback saludable a EMA9. Contexto macro muy favorable (VIX alto, yields bajando, risk-off). Esperar pullback a $4,850-$4,860 para entrada optima."
+  },
+
+  "market_data": {
+    "price": 4875.20,
+    "price_change_pct": 0.284,
+    "high": 4900.00,
+    "low": 4850.00,
+    "volume_ratio": 6.12
+  },
+
+  "macro_analyst": {
+    "environment": "RISK-OFF",
+    "environment_description": "Ambiente favorable para oro. Incertidumbre en mercados genera demanda de activos refugio.",
+    "correlations": {
+      "VIX": {
+        "value": 21.77,
+        "change_pct": 16.79,
+        "impact_on_gold": "POSITIVO",
+        "interpretation": "Incertidumbre alta = demanda de refugio = alcista para oro"
+      },
+      "US10Y": {
+        "value": 4.21,
+        "change_pct": -1.52,
+        "impact_on_gold": "POSITIVO",
+        "interpretation": "Yields bajando = menor costo de oportunidad = alcista para oro"
+      },
+      "DXY": {
+        "value": 97.82,
+        "change_pct": 0.00,
+        "impact_on_gold": "NEUTRAL",
+        "interpretation": "Dolar estable, sin presion en ninguna direccion"
+      },
+      "SP500": {
+        "value": 6798.4,
+        "change_pct": -1.23,
+        "impact_on_gold": "POSITIVO",
+        "interpretation": "Equity cayendo = flujo hacia metales preciosos"
+      }
+    },
+    "macro_bias": "ALCISTA",
+    "macro_reasoning": "El contexto macro es muy favorable para el oro. VIX subiendo indica busqueda de activos refugio. Yields bajando reduce el costo de mantener oro (no paga dividendos). Equity cayendo genera flujo hacia metales preciosos. Todos los factores macro apoyan posiciones largas en oro."
+  },
+
+  "technical_analyst": {
+    "overall_bias": "ALCISTA",
+    "structure": "Tendencia alcista de largo plazo intacta. Precio +15.6% arriba de EMA200, +6.3% arriba de EMA50. Pullback menor a EMA9 diaria.",
+    "structure_description": "Estructura de higher highs y higher lows. El pullback actual a EMA9 es tipico en tendencias fuertes y representa oportunidad de entrada.",
+
+    "timeframes": {
+      "1D": {
+        "description": "Contexto diario",
+        "bias": "ALCISTA",
+        "price": 4875.20,
+        "change_pct": 0.284,
+        "rsi": {"value": 55.0, "zone": "neutral", "interpretation": "RSI neutral, espacio para subir sin estar sobrecomprado"},
+        "macd": {"histogram": -27.70, "trend": "decreciente", "interpretation": "MACD negativo pero en proceso de girarse, pendiente de cruce alcista"},
+        "adx": {"value": 56.9, "interpretation": "Tendencia MUY FUERTE - la tendencia alcista tiene mucha fuerza"},
+        "vwap": {"value": 4822.27, "price_position": "arriba", "interpretation": "Precio arriba del VWAP, sesgo alcista"},
+        "atr": {"value": 251.66, "suggested_sl": 377.49},
+        "volume": {"level": "alto", "ratio": 6.12, "interpretation": "Volumen muy alto indica participacion institucional fuerte"},
+        "emas": {
+          "ema_9": {"value": 4890.39, "distance_pct": -0.31},
+          "ema_21": {"value": 4805.26, "distance_pct": 1.46},
+          "ema_50": {"value": 4585.21, "distance_pct": 6.32},
+          "ema_200": {"value": 4216.85, "distance_pct": 15.61}
+        },
+        "signals": {"ema_cross": "bullish", "macd_cross": "neutral", "rsi_signal": "neutral"}
+      },
+      "1H": {
+        "description": "Tendencia intradia",
+        "bias": "NEUTRAL",
+        "price": 4875.20,
+        "change_pct": 0.197,
+        "rsi": {"value": 50.5, "zone": "neutral", "interpretation": "RSI perfectamente neutral, puede ir en cualquier direccion"},
+        "macd": {"histogram": 10.58, "trend": "creciente", "interpretation": "Histograma positivo y creciendo, momentum recuperandose"},
+        "adx": {"value": 37.5, "interpretation": "Tendencia FUERTE presente en timeframe horario"},
+        "vwap": {"value": 4879.03, "price_position": "abajo", "interpretation": "Precio ligeramente abajo del VWAP 1H"},
+        "atr": {"value": 67.15, "suggested_sl": 100.73},
+        "volume": {"level": "bajo", "ratio": 0.31},
+        "emas": {
+          "ema_9": {"value": 4849.93, "distance_pct": 0.52},
+          "ema_21": {"value": 4860.72, "distance_pct": 0.30},
+          "ema_50": {"value": 4898.09, "distance_pct": -0.47},
+          "ema_200": {"value": 4959.68, "distance_pct": -1.70}
+        },
+        "signals": {"ema_cross": "bearish", "macd_cross": "neutral", "rsi_signal": "neutral"}
+      },
+      "15m": {
+        "description": "Confirmacion",
+        "bias": "ALCISTA",
+        "price": 4875.20,
+        "change_pct": -0.066,
+        "rsi": {"value": 58.1, "zone": "neutral", "interpretation": "RSI ligeramente alcista, momentum positivo"},
+        "macd": {"histogram": 2.64, "trend": "decreciente", "interpretation": "Histograma positivo pero perdiendo fuerza"},
+        "adx": {"value": 45.3, "interpretation": "Tendencia fuerte en 15m"},
+        "vwap": {"value": 4879.44, "price_position": "abajo", "interpretation": "Precio cerca del VWAP"},
+        "atr": {"value": 27.58, "suggested_sl": 41.37},
+        "volume": {"level": "bajo", "ratio": 0.29},
+        "emas": {
+          "ema_9": {"value": 4869.40, "distance_pct": 0.12},
+          "ema_21": {"value": 4851.07, "distance_pct": 0.50},
+          "ema_50": {"value": 4844.36, "distance_pct": 0.64},
+          "ema_200": {"value": 4889.09, "distance_pct": -0.28}
+        },
+        "signals": {"ema_cross": "bullish", "macd_cross": "neutral", "rsi_signal": "neutral"}
+      },
+      "5m": {
+        "description": "Entrada/salida",
+        "bias": "ALCISTA",
+        "price": 4875.20,
+        "change_pct": 0.078,
+        "rsi": {"value": 55.0, "zone": "neutral", "interpretation": "RSI neutral con sesgo alcista"},
+        "macd": {"histogram": -1.21, "trend": "creciente", "interpretation": "Histograma negativo pero mejorando"},
+        "adx": {"value": 20.4, "interpretation": "Tendencia presente pero no fuerte en 5m"},
+        "vwap": {"value": 4878.19, "price_position": "abajo", "interpretation": "Precio cerca del VWAP"},
+        "atr": {"value": 12.93, "suggested_sl": 19.39},
+        "volume": {"level": "bajo", "ratio": 0.40},
+        "emas": {
+          "ema_9": {"value": 4871.46, "distance_pct": 0.08},
+          "ema_21": {"value": 4869.45, "distance_pct": 0.12},
+          "ema_50": {"value": 4854.07, "distance_pct": 0.43},
+          "ema_200": {"value": 4849.13, "distance_pct": 0.54}
+        },
+        "signals": {"ema_cross": "bullish", "macd_cross": "neutral", "rsi_signal": "neutral"}
+      }
+    },
+
+    "key_levels": {
+      "resistances": [
+        {"level": 4890, "type": "dinamico", "description": "EMA9 diaria - resistencia inmediata"},
+        {"level": 4900, "type": "psicologico", "description": "Nivel redondo psicologico"},
+        {"level": 4960, "type": "dinamico", "description": "EMA200 en 1H"},
+        {"level": 5000, "type": "psicologico", "description": "Nivel psicologico mayor - target principal"}
+      ],
+      "supports": [
+        {"level": 4850, "type": "dinamico", "description": "EMA9/21 en 5m-15m - soporte inmediato"},
+        {"level": 4805, "type": "dinamico", "description": "EMA21 diaria - soporte importante"},
+        {"level": 4750, "type": "tecnico", "description": "Zona de demanda previa"},
+        {"level": 4585, "type": "dinamico", "description": "EMA50 diaria - soporte fuerte"}
+      ]
+    },
+
+    "divergences": {
+      "detected": false,
+      "type": null,
+      "description": "No se detectan divergencias significativas. Precio e indicadores alineados."
+    },
+
+    "technical_summary": "Tendencia alcista de largo plazo muy fuerte (ADX 56.9). Precio en pullback saludable a EMA9 diaria despues de rally. Estructura de mercado intacta con precio +15% arriba de EMA200. MACD diario negativo pero TFs cortos muestran recuperacion de momentum. El pullback representa oportunidad de entrada en tendencia alcista."
+  },
+
+  "risk_manager": {
+    "current_risk_assessment": "MODERADO",
+    "risk_factors": [
+      "ATR diario alto ($251) significa movimientos de $250+ son normales",
+      "Volumen muy alto (6x) puede indicar climax o continuacion",
+      "Precio cerca de maximos historicos",
+      "DXY estable por ahora pero puede cambiar"
+    ],
+
+    "position_sizing": {
+      "max_risk_per_trade_pct": 1.0,
+      "max_daily_loss_pct": 3.0,
+      "max_trades_per_day": 5,
+      "recommended_position_size": "NORMAL - 1% dado contexto favorable"
+    },
+
+    "atr_analysis": {
+      "atr_5m": 12.93,
+      "atr_15m": 27.58,
+      "atr_1h": 67.15,
+      "atr_1d": 251.66,
+      "volatility_assessment": "MODERADA-ALTA - ATR diario de $251 es significativo para oro"
+    },
+
+    "suggested_parameters": {
+      "stop_loss_method": "ATR-based",
+      "stop_loss_multiplier": 1.5,
+      "stop_loss_1h_pts": 100,
+      "stop_loss_swing_pts": 55,
+      "take_profit_min_rr": 1.5,
+      "trailing_stop_activation": "1R de profit"
+    }
+  },
+
+  "trade_reasoning": {
+    "why_long": {
+      "summary": "Tendencia alcista fuerte con pullback a soporte dinamico en contexto macro favorable",
+      "reasons": [
+        "Tendencia primaria claramente alcista (+15.6% vs EMA200)",
+        "Contexto macro muy favorable (VIX alto, yields bajando, risk-off)",
+        "Pullback a EMA9 en tendencia fuerte = oportunidad clasica de entrada",
+        "ADX muy alto (56.9) confirma que la tendencia tiene fuerza",
+        "Volumen alto (6x) muestra interes institucional",
+        "RSI neutral (55) = espacio para subir sin sobrecompra",
+        "MACD en TFs cortos recuperandose"
+      ]
+    },
+
+    "why_wait_for_pullback": {
+      "summary": "Mejor esperar pullback a zona optima en lugar de perseguir el precio",
+      "reasons": [
+        "Precio actualmente entre EMAs en 1H (zona de indecision)",
+        "MACD diario aun negativo",
+        "Pullback a $4,850-$4,860 ofrece mejor risk/reward",
+        "RSI 15m en 58 sugiere posible retroceso menor"
+      ],
+      "optimal_entry_zone": "$4,850 - $4,860"
+    },
+
+    "why_not_short": {
+      "summary": "Ir contra tendencia alcista tan fuerte es muy riesgoso",
+      "reasons": [
+        "Tendencia primaria fuertemente alcista",
+        "Contexto macro favorece al oro (risk-off)",
+        "Precio muy arriba de EMAs de largo plazo",
+        "ADX alto indica que la tendencia continuara",
+        "Short solo justificado si rompe $4,750 con fuerza"
+      ]
+    }
+  },
+
+  "scenarios": {
+    "scenario_a": {
+      "name": "LONG - Pullback a soporte (Preferido)",
+      "probability": "55%",
+      "trigger_conditions": [
+        "Precio retrocede a $4,850-$4,860",
+        "RSI 15m baja a 45-50 y rebota",
+        "Vela de rechazo alcista (martillo, envolvente) en zona de soporte",
+        "Volumen aumenta en el rebote"
+      ],
+      "entry": {
+        "type": "limit",
+        "zone_min": 4850,
+        "zone_max": 4860,
+        "ideal_entry": 4855
+      },
+      "stop_loss": {
+        "price": 4800,
+        "distance_pts": 55,
+        "reason": "Debajo de EMA21 diaria - invalida el setup"
+      },
+      "take_profits": [
+        {"level": 1, "price": 4890, "distance_pts": 35, "rr": "1:0.6", "reason": "EMA9 diaria"},
+        {"level": 2, "price": 4950, "distance_pts": 95, "rr": "1:1.7", "reason": "Zona de resistencia"},
+        {"level": 3, "price": 5000, "distance_pts": 145, "rr": "1:2.6", "reason": "Nivel psicologico mayor"}
+      ],
+      "position_management": "SL a breakeven en TP1. Cerrar 40% en TP1, 40% en TP2, trail 20% hacia TP3."
+    },
+
+    "scenario_b": {
+      "name": "LONG - Breakout de EMA9 diaria",
+      "probability": "30%",
+      "trigger_conditions": [
+        "Precio rompe $4,890 (EMA9 diaria) con volumen",
+        "RSI sube arriba de 60",
+        "Cierre de vela 1H arriba de $4,890",
+        "MACD diario cruza a positivo"
+      ],
+      "entry": {
+        "type": "stop",
+        "zone_min": 4892,
+        "zone_max": 4900,
+        "ideal_entry": 4895
+      },
+      "stop_loss": {
+        "price": 4850,
+        "distance_pts": 45,
+        "reason": "Debajo del breakout y EMAs cortas"
+      },
+      "take_profits": [
+        {"level": 1, "price": 4950, "distance_pts": 55, "rr": "1:1.2", "reason": "Resistencia intermedia"},
+        {"level": 2, "price": 5000, "distance_pts": 105, "rr": "1:2.3", "reason": "Nivel psicologico"},
+        {"level": 3, "price": 5100, "distance_pts": 205, "rr": "1:4.5", "reason": "Extension del movimiento"}
+      ],
+      "position_management": "Trail stop de $40 despues de TP1. Dejar correr hacia TP3."
+    },
+
+    "scenario_c": {
+      "name": "Correccion profunda - ESPERAR",
+      "probability": "15%",
+      "trigger_conditions": [
+        "Precio rompe $4,800 a la baja con volumen",
+        "VIX baja significativamente (debajo de 18)",
+        "DXY sube fuerte (arriba de 99)",
+        "US10Y sube (arriba de 4.4%)"
+      ],
+      "entry": {
+        "type": "wait",
+        "zone_min": 4585,
+        "zone_max": 4750,
+        "ideal_entry": 4600
+      },
+      "stop_loss": {
+        "price": 4500,
+        "distance_pts": 100,
+        "reason": "Debajo de zona de demanda mayor"
+      },
+      "take_profits": [
+        {"level": 1, "price": 4800, "distance_pts": 200, "rr": "1:2", "reason": "Recuperacion a EMA21"},
+        {"level": 2, "price": 4900, "distance_pts": 300, "rr": "1:3", "reason": "Recuperacion completa"}
+      ],
+      "position_management": "Trade de swing, mantener por dias si es necesario."
+    }
+  },
+
+  "alerts": [
+    {
+      "condition": "Precio toca $4,850-$4,860",
+      "current_value": 4875.20,
+      "target_value": 4855,
+      "interpretation": "Zona de entrada para Escenario A - preparar orden limit",
+      "priority": "ALTA"
+    },
+    {
+      "condition": "Precio > $4,890 con volumen",
+      "current_value": 4875.20,
+      "target_value": 4890,
+      "interpretation": "Breakout de EMA9 diaria - Escenario B activo",
+      "priority": "ALTA"
+    },
+    {
+      "condition": "RSI 1H > 60",
+      "current_value": 50.5,
+      "target_value": 60,
+      "interpretation": "Momentum alcista confirmado - mas confianza en longs",
+      "priority": "MEDIA"
+    },
+    {
+      "condition": "Precio < $4,800",
+      "current_value": 4875.20,
+      "target_value": 4800,
+      "interpretation": "Invalidacion de setup - esperar en $4,750 o $4,585",
+      "priority": "ALTA"
+    },
+    {
+      "condition": "DXY > 98.50",
+      "current_value": 97.82,
+      "target_value": 98.50,
+      "interpretation": "Dolar fortaleciendose - presion bajista para oro",
+      "priority": "MEDIA"
+    },
+    {
+      "condition": "VIX < 18",
+      "current_value": 21.77,
+      "target_value": 18,
+      "interpretation": "Risk-on regresando - menor demanda de refugio",
+      "priority": "MEDIA"
+    }
+  ],
+
+  "metadata": {
+    "analyst": "Claude Code (SACTI Trading AI)",
+    "model": "claude-opus-4-5-20251101",
+    "analysis_type": "multi-agent",
+    "agents_used": ["technical_analyst", "macro_analyst", "risk_manager", "trader"],
+    "valid_until": "2026-02-06T18:00:00-06:00",
+    "next_review": "2026-02-06T08:00:00-06:00",
+    "status": "active",
+    "version": "2.0"
+  }
+}
